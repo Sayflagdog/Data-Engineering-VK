@@ -1,0 +1,82 @@
+{
+  "ensemble": {
+    "initial": {
+      "1": "follower",
+      "2": "follower",
+      "3": "leader"
+    },
+    "after_first_stop": {
+      "1": "follower",
+      "2": "leader"
+    },
+    "lone": 2,
+    "restored": {
+      "1": "follower",
+      "2": "leader",
+      "3": "follower"
+    }
+  },
+  "trials": [
+    {
+      "run": "/hw4-51485467/fencing-0",
+      "a_session": "0x10024f1c3a90000",
+      "b_session": "0x30024f1c3aa0000",
+      "fencing": 0,
+      "failover_seconds": 11.088,
+      "pause_seconds": 40.003,
+      "resume_from_chunk": 4,
+      "checkpoint_version": 3,
+      "committed_rows": 3000,
+      "successful_publications": 2,
+      "rejection": null,
+      "pointer_version": 2,
+      "final": {
+        "coordinator": "A",
+        "epoch": 1,
+        "file": "result-e1-A.csv",
+        "sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"
+      }
+    },
+    {
+      "run": "/hw4-51485467/fencing-1",
+      "a_session": "0x10024f1c3a90003",
+      "b_session": "0x20024f1c3ab0007",
+      "fencing": 1,
+      "failover_seconds": 11.871,
+      "pause_seconds": 40.004,
+      "resume_from_chunk": 4,
+      "checkpoint_version": 3,
+      "committed_rows": 3000,
+      "successful_publications": 1,
+      "rejection": "BadVersionError",
+      "pointer_version": 1,
+      "final": {
+        "coordinator": "B",
+        "epoch": 2,
+        "file": "result-e2-B.csv",
+        "sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"
+      }
+    }
+  ],
+  "baseline": {
+    "reference": "mapreduce_cap30_run1.csv",
+    "source_csv": "it_vacancies_2024.csv",
+    "source_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+    "input_sha256_uncompressed": "1a241cac9e79714655d33d8d4dafbcb6790021df8e6727d171628728051c2d5b",
+    "csv_sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2",
+    "cap": 30,
+    "chunk_rows": 1000,
+    "vacancies": 6503,
+    "chunks": 7,
+    "unique_keys": [
+      1661,
+      25987,
+      192009
+    ],
+    "emissions": [
+      36415,
+      177876,
+      697421
+    ]
+  }
+}

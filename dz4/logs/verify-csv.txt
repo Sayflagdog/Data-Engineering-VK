@@ -1,0 +1,11 @@
+Эталон ДЗ № 3 — mapreduce_cap30_run1.csv
+
+$ gzip -dc results/fencing-0.csv.gz | cmp - <файл эталона ДЗ 3>
+cmp exit code: 0
+$ gzip -dc results/fencing-0.csv.gz | shasum -a 256
+bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2  -
+
+$ gzip -dc results/fencing-1.csv.gz | cmp - <файл эталона ДЗ 3>
+cmp exit code: 0
+$ gzip -dc results/fencing-1.csv.gz | shasum -a 256
+bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2  -

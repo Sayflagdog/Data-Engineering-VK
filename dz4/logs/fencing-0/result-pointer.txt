@@ -1,0 +1,104 @@
+$ ./scripts/zk.sh cli -server 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+Connecting to 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+2026-11-07 20:20:36,597 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:zookeeper.version=3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:host.name=localhost
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.version=17.0.21
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.vendor=Amazon.com Inc.
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.home=<JAVA_HOME>
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.compiler=<NA>
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.name=Mac OS X
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.arch=aarch64
+2026-11-07 20:20:36,598 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.version=14.8.9
+2026-11-07 20:20:36,599 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.dir=.runtime
+2026-11-07 20:20:36,599 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.free=116MB
+2026-11-07 20:20:36,599 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.max=256MB
+2026-11-07 20:20:36,599 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.total=130MB
+2026-11-07 20:20:36,599 [myid:] - INFO  [main:o.a.z.ZooKeeper@635] - Initiating client connection, connectString=127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@2ed0fbae
+2026-11-07 20:20:36,602 [myid:] - INFO  [main:o.a.z.c.X509Util@84] - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+2026-11-07 20:20:36,604 [myid:] - INFO  [main:o.a.z.ClientCnxnSocket@235] - jute.maxbuffer value is 1048575 Bytes
+2026-11-07 20:20:36,606 [myid:] - INFO  [main:o.a.z.ClientCnxn@1734] - zookeeper.request.timeout value is 0. feature enabled=false
+Welcome to ZooKeeper!
+JLine support is enabled
+2026-11-07 20:20:36,608 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1170] - Opening socket connection to server localhost/127.0.0.1:2181.
+2026-11-07 20:20:36,608 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1172] - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+2026-11-07 20:20:36,613 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1006] - Socket connection established, initiating session, client: /127.0.0.1:59087, server: localhost/127.0.0.1:2181
+2026-11-07 20:20:36,622 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2181, session id = 0x10024f1c3a90002, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null zxid: -1
+> sync /hw4-51485467/fencing-0/result
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 0] Sync is OK
+> get -s /hw4-51485467/fencing-0/result
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 1] {"coordinator":"B","epoch":2,"file":"result-e2-B.csv","sha256":"bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"}
+cZxid = 0x30000000c
+ctime = Sat Nov 07 20:20:13 MSK 2026
+mZxid = 0x30000001a
+mtime = Sat Nov 07 20:20:36 MSK 2026
+pZxid = 0x30000000c
+cversion = 0
+dataVersion = 1
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 130
+numChildren = 0
+> quit
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 2] 
+WATCHER::
+
+WatchedEvent state:Closed type:None path:null zxid: -1
+2026-11-07 20:20:37,053 [myid:] - INFO  [main-EventThread:o.a.z.ClientCnxn$EventThread@556] - EventThread shut down for session: 0x10024f1c3a90002
+2026-11-07 20:20:37,054 [myid:] - INFO  [main:o.a.z.ZooKeeper@1230] - Session: 0x10024f1c3a90002 closed
+2026-11-07 20:20:37,055 [myid:] - INFO  [main:o.a.z.u.ServiceUtils@45] - Exiting JVM with code 0
+$ ./scripts/zk.sh cli -server 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+Connecting to 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+2026-11-07 20:21:03,594 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:zookeeper.version=3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:host.name=localhost
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.version=17.0.21
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.vendor=Amazon.com Inc.
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.home=<JAVA_HOME>
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.compiler=<NA>
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.name=Mac OS X
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.arch=aarch64
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.version=14.8.9
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.dir=.runtime
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.free=116MB
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.max=256MB
+2026-11-07 20:21:03,595 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.total=130MB
+2026-11-07 20:21:03,596 [myid:] - INFO  [main:o.a.z.ZooKeeper@635] - Initiating client connection, connectString=127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@2ed0fbae
+2026-11-07 20:21:03,598 [myid:] - INFO  [main:o.a.z.c.X509Util@84] - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+2026-11-07 20:21:03,601 [myid:] - INFO  [main:o.a.z.ClientCnxnSocket@235] - jute.maxbuffer value is 1048575 Bytes
+2026-11-07 20:21:03,603 [myid:] - INFO  [main:o.a.z.ClientCnxn@1734] - zookeeper.request.timeout value is 0. feature enabled=false
+Welcome to ZooKeeper!
+JLine support is enabled
+2026-11-07 20:21:03,604 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1170] - Opening socket connection to server localhost/127.0.0.1:2182.
+2026-11-07 20:21:03,604 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1172] - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+2026-11-07 20:21:03,610 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1006] - Socket connection established, initiating session, client: /127.0.0.1:59099, server: localhost/127.0.0.1:2182
+2026-11-07 20:21:03,617 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2182, session id = 0x20024f1c3ab0005, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null zxid: -1
+> sync /hw4-51485467/fencing-0/result
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 0] Sync is OK
+> get -s /hw4-51485467/fencing-0/result
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 1] {"coordinator":"A","epoch":1,"file":"result-e1-A.csv","sha256":"bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"}
+cZxid = 0x30000000c
+ctime = Sat Nov 07 20:20:13 MSK 2026
+mZxid = 0x300000022
+mtime = Sat Nov 07 20:21:03 MSK 2026
+pZxid = 0x30000000c
+cversion = 0
+dataVersion = 2
+aclVersion = 0
+ephemeralOwner = 0x0
+dataLength = 130
+numChildren = 0
+> quit
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 2] 
+WATCHER::
+
+WatchedEvent state:Closed type:None path:null zxid: -1
+2026-11-07 20:21:03,995 [myid:] - INFO  [main-EventThread:o.a.z.ClientCnxn$EventThread@556] - EventThread shut down for session: 0x20024f1c3ab0005
+2026-11-07 20:21:03,996 [myid:] - INFO  [main:o.a.z.ZooKeeper@1230] - Session: 0x20024f1c3ab0005 closed
+2026-11-07 20:21:03,996 [myid:] - INFO  [main:o.a.z.u.ServiceUtils@45] - Exiting JVM with code 0

@@ -1,0 +1,215 @@
+$ ./scripts/zk.sh start-foreground 1  [pid=90602]
+$ ./scripts/zk.sh start-foreground 2  [pid=90603]
+$ ./scripts/zk.sh start-foreground 3  [pid=90604]
+
+=== Все три сервера ===
+$ ./scripts/zk.sh status 1
+JMX disabled by user request
+Using config: ./conf/zk1/zoo.cfg
+
+[zk1]
+Client port found: 2181. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+$ ./scripts/zk.sh status 2
+JMX disabled by user request
+Using config: ./conf/zk2/zoo.cfg
+
+[zk2]
+Client port found: 2182. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+$ ./scripts/zk.sh status 3
+JMX disabled by user request
+Using config: ./conf/zk3/zoo.cfg
+
+[zk3]
+Client port found: 2183. Client address: 127.0.0.1. Client SSL: false.
+Mode: leader
+$ printf srvr | nc 127.0.0.1 2181
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 3
+Sent: 2
+Connections: 1
+Outstanding: 0
+Zxid: 0x0
+Mode: follower
+Node count: 5
+$ printf srvr | nc 127.0.0.1 2182
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 3
+Sent: 2
+Connections: 1
+Outstanding: 0
+Zxid: 0x0
+Mode: follower
+Node count: 5
+$ printf srvr | nc 127.0.0.1 2183
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 3
+Sent: 2
+Connections: 1
+Outstanding: 0
+Zxid: 0x100000000
+Mode: leader
+Node count: 5
+Proposal sizes last/min/max: -1/-1/-1
+
+=== Остановка лидера ансамбля zk3 ===
+$ kill -TERM 90604
+$ printf srvr | nc 127.0.0.1 2181
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x0
+Mode: follower
+Node count: 5
+$ printf srvr | nc 127.0.0.1 2182
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x200000000
+Mode: leader
+Node count: 5
+Proposal sizes last/min/max: -1/-1/-1
+$ printf srvr | nc 127.0.0.1 2183
+ConnectionRefusedError: [Errno 61] Connection refused
+
+$ ./scripts/zk.sh cli -server 127.0.0.1:2181
+Connecting to 127.0.0.1:2181
+2026-11-07 20:20:06,006 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:zookeeper.version=3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:host.name=localhost
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.version=17.0.21
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.vendor=Amazon.com Inc.
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.home=<JAVA_HOME>
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.compiler=<NA>
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.name=Mac OS X
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.arch=aarch64
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.version=14.8.9
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.dir=.runtime
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.free=116MB
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.max=256MB
+2026-11-07 20:20:06,007 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.total=130MB
+2026-11-07 20:20:06,008 [myid:] - INFO  [main:o.a.z.ZooKeeper@635] - Initiating client connection, connectString=127.0.0.1:2181 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@2ed0fbae
+2026-11-07 20:20:06,011 [myid:] - INFO  [main:o.a.z.c.X509Util@84] - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+2026-11-07 20:20:06,013 [myid:] - INFO  [main:o.a.z.ClientCnxnSocket@235] - jute.maxbuffer value is 1048575 Bytes
+2026-11-07 20:20:06,016 [myid:] - INFO  [main:o.a.z.ClientCnxn@1734] - zookeeper.request.timeout value is 0. feature enabled=false
+Welcome to ZooKeeper!
+JLine support is enabled
+2026-11-07 20:20:06,018 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1170] - Opening socket connection to server localhost/127.0.0.1:2181.
+2026-11-07 20:20:06,018 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1172] - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+2026-11-07 20:20:06,023 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1006] - Socket connection established, initiating session, client: /127.0.0.1:59002, server: localhost/127.0.0.1:2181
+2026-11-07 20:20:06,036 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2181, session id = 0x10024f1ad7c0000, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null zxid: -1
+> create /hw4-51485467/quorum committed-with-2-of-3
+[zk: 127.0.0.1:2181(CONNECTED) 0] Created /hw4-51485467/quorum
+> get /hw4-51485467/quorum
+[zk: 127.0.0.1:2181(CONNECTED) 1] committed-with-2-of-3
+> quit
+[zk: 127.0.0.1:2181(CONNECTED) 2] 
+WATCHER::
+
+WatchedEvent state:Closed type:None path:null zxid: -1
+2026-11-07 20:20:06,469 [myid:] - INFO  [main-EventThread:o.a.z.ClientCnxn$EventThread@556] - EventThread shut down for session: 0x10024f1ad7c0000
+2026-11-07 20:20:06,470 [myid:] - INFO  [main:o.a.z.ZooKeeper@1230] - Session: 0x10024f1ad7c0000 closed
+2026-11-07 20:20:06,471 [myid:] - INFO  [main:o.a.z.u.ServiceUtils@45] - Exiting JVM with code 0
+
+=== Остановка второго сервера zk1 ===
+$ kill -TERM 90602
+$ printf srvr | nc 127.0.0.1 2181
+ConnectionRefusedError: [Errno 61] Connection refused
+$ printf srvr | nc 127.0.0.1 2182
+This ZooKeeper instance is not currently serving requests
+$ printf srvr | nc 127.0.0.1 2183
+ConnectionRefusedError: [Errno 61] Connection refused
+
+$ KazooClient(hosts='127.0.0.1:2182').start(timeout=3)
+KazooTimeoutError: Connection time-out
+
+=== Возвращение обоих серверов ===
+$ ./scripts/zk.sh start-foreground 3  [pid=90858]
+$ ./scripts/zk.sh start-foreground 1  [pid=90859]
+$ printf srvr | nc 127.0.0.1 2181
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x200000006
+Mode: follower
+Node count: 7
+$ printf srvr | nc 127.0.0.1 2182
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x300000000
+Mode: leader
+Node count: 7
+Proposal sizes last/min/max: -1/-1/-1
+$ printf srvr | nc 127.0.0.1 2183
+Zookeeper version: 3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+Latency min/avg/max: 0/0.0/0
+Received: 2
+Sent: 1
+Connections: 1
+Outstanding: 0
+Zxid: 0x200000006
+Mode: follower
+Node count: 7
+
+$ ./scripts/zk.sh cli -server 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+Connecting to 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183
+2026-11-07 20:20:11,436 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:zookeeper.version=3.9.6-a355171b081b5b60749db8f19cca1528b0df936f, built on 2026-09-03 19:29 UTC
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:host.name=localhost
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.version=17.0.21
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.vendor=Amazon.com Inc.
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.home=<JAVA_HOME>
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:java.compiler=<NA>
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.name=Mac OS X
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.arch=aarch64
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.version=14.8.9
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:user.dir=.runtime
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.free=116MB
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.max=256MB
+2026-11-07 20:20:11,437 [myid:] - INFO  [main:o.a.z.Environment@98] - Client environment:os.memory.total=130MB
+2026-11-07 20:20:11,438 [myid:] - INFO  [main:o.a.z.ZooKeeper@635] - Initiating client connection, connectString=127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183 sessionTimeout=30000 watcher=org.apache.zookeeper.ZooKeeperMain$MyWatcher@2ed0fbae
+2026-11-07 20:20:11,441 [myid:] - INFO  [main:o.a.z.c.X509Util@84] - Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation
+2026-11-07 20:20:11,444 [myid:] - INFO  [main:o.a.z.ClientCnxnSocket@235] - jute.maxbuffer value is 1048575 Bytes
+2026-11-07 20:20:11,447 [myid:] - INFO  [main:o.a.z.ClientCnxn@1734] - zookeeper.request.timeout value is 0. feature enabled=false
+Welcome to ZooKeeper!
+JLine support is enabled
+2026-11-07 20:20:11,451 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1170] - Opening socket connection to server localhost/127.0.0.1:2182.
+2026-11-07 20:20:11,451 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1172] - SASL config status: Will not attempt to authenticate using SASL (unknown error)
+2026-11-07 20:20:11,459 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1006] - Socket connection established, initiating session, client: /127.0.0.1:59080, server: localhost/127.0.0.1:2182
+2026-11-07 20:20:11,471 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2182, session id = 0x20024f1c3ab0000, negotiated timeout = 30000
+
+WATCHER::
+
+WatchedEvent state:SyncConnected type:None path:null zxid: -1
+> get /hw4-51485467/quorum
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 0] committed-with-2-of-3
+> quit
+[zk: 127.0.0.1:2181,127.0.0.1:2182,127.0.0.1:2183(CONNECTED) 1] 
+WATCHER::
+
+WatchedEvent state:Closed type:None path:null zxid: -1
+2026-11-07 20:20:11,826 [myid:] - INFO  [main-EventThread:o.a.z.ClientCnxn$EventThread@556] - EventThread shut down for session: 0x20024f1c3ab0000
+2026-11-07 20:20:11,826 [myid:] - INFO  [main:o.a.z.ZooKeeper@1230] - Session: 0x20024f1c3ab0000 closed
+2026-11-07 20:20:11,827 [myid:] - INFO  [main:o.a.z.u.ServiceUtils@45] - Exiting JVM with code 0
+
+=== Эфемерный узел в двух сессиях zkCli ===
+Сеансы владельца и наблюдателя сохранены в отдельных файлах.

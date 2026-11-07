@@ -1,0 +1,9 @@
+{"time": "2026-11-07T20:21:04.372+03:00", "monotonic_ns": 619877182057500, "event": "INITIALIZED", "run": "/hw4-51485467/fencing-1", "fencing": 1, "pointer_version": 0}
+{"time": "2026-11-07T20:21:04.372+03:00", "monotonic_ns": 619877182160583, "event": "COMMAND", "command": "FENCING=1 .venv/bin/python src/coordinator.py --name A --run /hw4-51485467/fencing-1 --work .runtime/runs/hw4-51485467/fencing-1 --chunk-delay 1.5"}
+{"time": "2026-11-07T20:21:04.484+03:00", "monotonic_ns": 619877293888791, "event": "COMMAND", "command": "FENCING=1 .venv/bin/python src/coordinator.py --name B --run /hw4-51485467/fencing-1 --work .runtime/runs/hw4-51485467/fencing-1 --chunk-delay 1.5"}
+{"time": "2026-11-07T20:21:09.350+03:00", "monotonic_ns": 619882160646666, "event": "SIGSTOP", "command": "kill -STOP 91114", "pid": 91114, "signal_ns": 619882160624083}
+{"time": "2026-11-07T20:21:21.241+03:00", "monotonic_ns": 619894051433125, "event": "FAILOVER", "seconds": 11.871, "leader_b_ns": 619894031669375}
+{"time": "2026-11-07T20:21:29.070+03:00", "monotonic_ns": 619901880611333, "event": "RESULT_POINTER", "version": 1, "coordinator": "B", "epoch": 2, "file": "result-e2-B.csv", "sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"}
+{"time": "2026-11-07T20:21:49.356+03:00", "monotonic_ns": 619922164921458, "event": "SIGCONT", "command": "kill -CONT 91114", "pid": 91114, "pause_seconds": 40.004}
+{"time": "2026-11-07T20:21:55.233+03:00", "monotonic_ns": 619928041617875, "event": "RESULT_POINTER", "version": 1, "coordinator": "B", "epoch": 2, "file": "result-e2-B.csv", "sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2"}
+{"time": "2026-11-07T20:21:55.576+03:00", "monotonic_ns": 619928383628166, "event": "VERIFIED_FINAL", "exact_hw3": true, "sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2", "files": 1}

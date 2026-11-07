@@ -4,17 +4,4 @@
 
 Инженерия данных от ВК
 
-## Домашнее задание 3
-
-
-```text
-dz3/
-├── README.md
-├── notebook.ipynb
-├── src/
-├── sql/
-├── tests/
-├── results/
-├── report/
-└── report.pdf
-```
+## Домашнее задание 3 + 4 

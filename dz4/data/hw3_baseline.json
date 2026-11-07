@@ -1,0 +1,21 @@
+{
+  "reference": "mapreduce_cap30_run1.csv",
+  "source_csv": "it_vacancies_2024.csv",
+  "source_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+  "input_sha256_uncompressed": "1a241cac9e79714655d33d8d4dafbcb6790021df8e6727d171628728051c2d5b",
+  "csv_sha256": "bf527fd62040ebd4907ec350a0bd4ea05ef1bf6182e9ddd3c643c27a96a9d2b2",
+  "cap": 30,
+  "chunk_rows": 1000,
+  "vacancies": 6503,
+  "chunks": 7,
+  "unique_keys": [
+    1661,
+    25987,
+    192009
+  ],
+  "emissions": [
+    36415,
+    177876,
+    697421
+  ]
+}
