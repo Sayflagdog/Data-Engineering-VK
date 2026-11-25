@@ -1,0 +1,11 @@
+﻿rank,skill_1,skill_2,dz3_frequency,kubernetes_frequency
+1,docker,linux,1607,1607
+2,docker,kubernetes,1552,1552
+3,kubernetes,linux,1441,1441
+4,ansible,linux,1100,1100
+5,devops,linux,1041,1041
+6,devops,docker,1000,1000
+7,ansible,docker,992,992
+8,devops,kubernetes,976,976
+9,linux,python,937,937
+10,ansible,kubernetes,925,925

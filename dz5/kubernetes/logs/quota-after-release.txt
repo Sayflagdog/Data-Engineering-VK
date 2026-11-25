@@ -1,0 +1,9 @@
+Name:            compute-budget
+Namespace:       de-quota
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       1     2
+limits.memory    64Mi  512Mi
+pods             1     2
+requests.cpu     200m  600m
+requests.memory  32Mi  512Mi

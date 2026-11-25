@@ -1,0 +1,85 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                MESSAGE
+6m9s        Normal    WaitForFirstConsumer    persistentvolumeclaim/data-rustfs-0   waiting for first consumer to be created before binding
+6m9s        Normal    SuccessfulCreate        statefulset/rustfs                    create Pod rustfs-0 in StatefulSet rustfs successful
+6m9s        Normal    SuccessfulCreate        statefulset/rustfs                    create Claim data-rustfs-0 Pod rustfs-0 in StatefulSet rustfs success
+6m9s        Normal    Provisioning            persistentvolumeclaim/data-rustfs-0   External provisioner is provisioning volume for claim "de-lab/data-rustfs-0"
+6m6s        Normal    ExternalProvisioning    persistentvolumeclaim/data-rustfs-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+6m3s        Normal    ProvisioningSucceeded   persistentvolumeclaim/data-rustfs-0   Successfully provisioned volume pvc-f6f72b1c-8078-4c04-b8e5-425907afa4d6
+6m2s        Normal    Started                 pod/rustfs-0                          Started container rustfs
+6m2s        Normal    Created                 pod/rustfs-0                          Created container: rustfs
+6m2s        Normal    Pulled                  pod/rustfs-0                          Container image "rustfs/rustfs:1.0.1" already present on machine
+6m1s        Normal    Scheduled               pod/rustfs-0                          Successfully assigned de-lab/rustfs-0 to lab-node
+4m3s        Normal    Pulled                  pod/pairs-profile-7vwhp               Container image "devops-pairs:lab" already present on machine
+4m2s        Normal    Scheduled               pod/pairs-profile-7vwhp               Successfully assigned de-lab/pairs-profile-7vwhp to lab-node
+4m3s        Normal    Created                 pod/pairs-profile-7vwhp               Created container: pairs
+4m3s        Normal    SuccessfulCreate        job/pairs-profile                     Created pod: pairs-profile-7vwhp
+4m3s        Normal    Started                 pod/pairs-profile-7vwhp               Started container pairs
+3m55s       Normal    Completed               job/pairs-profile                     Job completed
+3m4s        Normal    Scheduled               pod/pairs-oom-mn24f                   Successfully assigned de-lab/pairs-oom-mn24f to lab-node
+3m5s        Normal    SuccessfulCreate        job/pairs-oom                         Created pod: pairs-oom-mn24f
+3m5s        Normal    Started                 pod/pairs-oom-mn24f                   Started container pairs
+3m5s        Normal    Created                 pod/pairs-oom-mn24f                   Created container: pairs
+3m5s        Normal    Pulled                  pod/pairs-oom-mn24f                   Container image "devops-pairs:lab" already present on machine
+2m57s       Normal    Completed               job/pairs-oom                         Job completed
+2m29s       Normal    Scheduled               pod/pairs-oom48-h2gr6                 Successfully assigned de-lab/pairs-oom48-h2gr6 to lab-node
+2m30s       Normal    SuccessfulCreate        job/pairs-oom48                       Created pod: pairs-oom48-h2gr6
+2m29s       Normal    Created                 pod/pairs-oom48-h2gr6                 Created container: pairs
+2m29s       Normal    Pulled                  pod/pairs-oom48-h2gr6                 Container image "devops-pairs:lab" already present on machine
+2m29s       Normal    Started                 pod/pairs-oom48-h2gr6                 Started container pairs
+2m23s       Normal    Started                 pod/pairs-tuned-7pbjz                 Started container pairs
+2m23s       Normal    SuccessfulCreate        job/pairs-tuned                       Created pod: pairs-tuned-7pbjz
+2m23s       Normal    Created                 pod/pairs-tuned-7pbjz                 Created container: pairs
+2m23s       Normal    Pulled                  pod/pairs-tuned-7pbjz                 Container image "devops-pairs:lab" already present on machine
+2m22s       Normal    Scheduled               pod/pairs-tuned-7pbjz                 Successfully assigned de-lab/pairs-tuned-7pbjz to lab-node
+2m22s       Warning   BackoffLimitExceeded    job/pairs-oom48                       Job has reached the specified backoff limit
+2m14s       Normal    Started                 pod/pairs-parallel-0-sjjdz            Started container pairs
+2m14s       Normal    Pulled                  pod/pairs-parallel-1-5fmvp            Container image "devops-pairs:lab" already present on machine
+2m14s       Normal    Completed               job/pairs-tuned                       Job completed
+2m14s       Normal    SuccessfulCreate        job/pairs-parallel                    Created pod: pairs-parallel-1-5fmvp
+2m14s       Normal    SuccessfulCreate        job/pairs-parallel                    Created pod: pairs-parallel-0-sjjdz
+2m14s       Normal    Started                 pod/pairs-parallel-1-5fmvp            Started container pairs
+2m13s       Normal    Scheduled               pod/pairs-parallel-0-sjjdz            Successfully assigned de-lab/pairs-parallel-0-sjjdz to lab-node
+2m14s       Normal    Pulled                  pod/pairs-parallel-0-sjjdz            Container image "devops-pairs:lab" already present on machine
+2m14s       Normal    Created                 pod/pairs-parallel-0-sjjdz            Created container: pairs
+2m14s       Normal    Created                 pod/pairs-parallel-1-5fmvp            Created container: pairs
+2m13s       Normal    Scheduled               pod/pairs-parallel-1-5fmvp            Successfully assigned de-lab/pairs-parallel-1-5fmvp to lab-node
+2m9s        Normal    SuccessfulCreate        job/pairs-parallel                    Created pod: pairs-parallel-3-pnv6h
+2m9s        Normal    Created                 pod/pairs-parallel-3-pnv6h            Created container: pairs
+2m9s        Normal    SuccessfulCreate        job/pairs-parallel                    Created pod: pairs-parallel-2-wprr7
+2m8s        Normal    Scheduled               pod/pairs-parallel-2-wprr7            Successfully assigned de-lab/pairs-parallel-2-wprr7 to lab-node
+2m9s        Normal    Pulled                  pod/pairs-parallel-2-wprr7            Container image "devops-pairs:lab" already present on machine
+2m9s        Normal    Created                 pod/pairs-parallel-2-wprr7            Created container: pairs
+2m9s        Normal    Started                 pod/pairs-parallel-2-wprr7            Started container pairs
+2m8s        Normal    Scheduled               pod/pairs-parallel-3-pnv6h            Successfully assigned de-lab/pairs-parallel-3-pnv6h to lab-node
+2m9s        Normal    Pulled                  pod/pairs-parallel-3-pnv6h            Container image "devops-pairs:lab" already present on machine
+2m9s        Normal    Started                 pod/pairs-parallel-3-pnv6h            Started container pairs
+2m4s        Normal    Scheduled               pod/pairs-reduce-9fmng                Successfully assigned de-lab/pairs-reduce-9fmng to lab-node
+2m5s        Normal    SuccessfulCreate        job/pairs-reduce                      Created pod: pairs-reduce-9fmng
+2m4s        Normal    Created                 pod/pairs-reduce-9fmng                Created container: pairs
+2m4s        Normal    Pulled                  pod/pairs-reduce-9fmng                Container image "devops-pairs:lab" already present on machine
+2m4s        Normal    Started                 pod/pairs-reduce-9fmng                Started container pairs
+2m4s        Normal    Completed               job/pairs-parallel                    Job completed
+2m1s        Normal    Completed               job/pairs-reduce                      Job completed
+103s        Normal    Pulled                  pod/cpu-low                           Container image "devops-pairs:lab" already present on machine
+103s        Normal    Started                 pod/cpu-low                           Started container sleep
+103s        Normal    Created                 pod/cpu-low                           Created container: sleep
+102s        Normal    Scheduled               pod/cpu-low                           Successfully assigned de-lab/cpu-low to lab-node
+79s         Normal    Killing                 pod/cpu-low                           Stopping container sleep
+76s         Normal    Started                 pod/cpu-low                           Started container sleep
+76s         Normal    Pulled                  pod/cpu-low                           Container image "devops-pairs:lab" already present on machine
+76s         Normal    Created                 pod/cpu-low                           Created container: sleep
+75s         Normal    Scheduled               pod/cpu-low                           Successfully assigned de-lab/cpu-low to lab-node
+74s         Warning   FailedScheduling        pod/cpu-high                          0/1 nodes are available: 1 Insufficient cpu.
+74s         Normal    Preempted               pod/cpu-low                           Preempted by pod ae42b1cf-cb64-4027-8174-2093202998d2 on node lab-node
+74s         Warning   FailedScheduling        pod/cpu-wait                          0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate, preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+74s         Normal    Killing                 pod/cpu-low                           Stopping container sleep
+72s         Normal    Created                 pod/cpu-wait                          Created container: sleep
+72s         Normal    Pulled                  pod/cpu-wait                          Container image "devops-pairs:lab" already present on machine
+72s         Normal    Started                 pod/cpu-wait                          Started container sleep
+71s         Normal    Scheduled               pod/cpu-wait                          Successfully assigned de-lab/cpu-wait to lab-node
+72s         Normal    Started                 pod/cpu-high                          Started container sleep
+72s         Normal    Created                 pod/cpu-high                          Created container: sleep
+72s         Normal    Pulled                  pod/cpu-high                          Container image "devops-pairs:lab" already present on machine
+71s         Normal    Scheduled               pod/cpu-high                          Successfully assigned de-lab/cpu-high to lab-node
+70s         Normal    Killing                 pod/cpu-wait                          Stopping container sleep
+70s         Normal    Killing                 pod/cpu-high                          Stopping container sleep

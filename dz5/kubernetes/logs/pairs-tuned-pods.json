@@ -1,0 +1,260 @@
+[
+  {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "creationTimestamp": "2026-11-25T20:07:37Z",
+      "finalizers": [
+        "batch.kubernetes.io/job-tracking"
+      ],
+      "generateName": "pairs-tuned-",
+      "generation": 1,
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "6174e766-b360-4757-b3c7-0446dc36a432",
+        "batch.kubernetes.io/job-name": "pairs-tuned",
+        "controller-uid": "6174e766-b360-4757-b3c7-0446dc36a432",
+        "experiment": "pairs-tuned",
+        "job-name": "pairs-tuned"
+      },
+      "name": "pairs-tuned-7pbjz",
+      "namespace": "de-lab",
+      "ownerReferences": [
+        {
+          "apiVersion": "batch/v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "Job",
+          "name": "pairs-tuned",
+          "uid": "6174e766-b360-4757-b3c7-0446dc36a432"
+        }
+      ],
+      "resourceVersion": "723",
+      "uid": "91fbe8dc-5217-48f7-968b-45552ed0b059"
+    },
+    "spec": {
+      "containers": [
+        {
+          "args": [
+            "compute",
+            "--output",
+            "results/single.csv"
+          ],
+          "env": [
+            {
+              "name": "S3_ENDPOINT",
+              "value": "http://rustfs:9000"
+            },
+            {
+              "name": "S3_BUCKET",
+              "value": "it-vacancies"
+            }
+          ],
+          "envFrom": [
+            {
+              "secretRef": {
+                "name": "s3-credentials"
+              }
+            }
+          ],
+          "image": "devops-pairs:lab",
+          "imagePullPolicy": "Never",
+          "name": "pairs",
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "128Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "48Mi"
+            }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File",
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-p6ngw",
+              "readOnly": true
+            }
+          ]
+        }
+      ],
+      "dnsPolicy": "ClusterFirst",
+      "enableServiceLinks": true,
+      "nodeName": "lab-node",
+      "preemptionPolicy": "PreemptLowerPriority",
+      "priority": 0,
+      "restartPolicy": "Never",
+      "schedulerName": "default-scheduler",
+      "securityContext": {},
+      "serviceAccount": "default",
+      "serviceAccountName": "default",
+      "terminationGracePeriodSeconds": 30,
+      "tolerations": [
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/not-ready",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        },
+        {
+          "effect": "NoExecute",
+          "key": "node.kubernetes.io/unreachable",
+          "operator": "Exists",
+          "tolerationSeconds": 300
+        }
+      ],
+      "volumes": [
+        {
+          "name": "kube-api-access-p6ngw",
+          "projected": {
+            "defaultMode": 420,
+            "sources": [
+              {
+                "serviceAccountToken": {
+                  "expirationSeconds": 3607,
+                  "path": "token"
+                }
+              },
+              {
+                "configMap": {
+                  "items": [
+                    {
+                      "key": "ca.crt",
+                      "path": "ca.crt"
+                    }
+                  ],
+                  "name": "kube-root-ca.crt"
+                }
+              },
+              {
+                "downwardAPI": {
+                  "items": [
+                    {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "metadata.namespace"
+                      },
+                      "path": "namespace"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T20:07:45Z",
+          "observedGeneration": 1,
+          "status": "False",
+          "type": "PodReadyToStartContainers"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T20:07:37Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "True",
+          "type": "Initialized"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T20:07:44Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "Ready"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T20:07:44Z",
+          "observedGeneration": 1,
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "ContainersReady"
+        },
+        {
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-11-25T20:07:37Z",
+          "observedGeneration": 1,
+          "status": "True",
+          "type": "PodScheduled"
+        }
+      ],
+      "containerStatuses": [
+        {
+          "allocatedResources": {
+            "cpu": "250m",
+            "memory": "48Mi"
+          },
+          "containerID": "containerd://34456490135e40fd1f46b160941e1fbc3ed21cdf8611c3463c1f83a20c438558",
+          "image": "docker.io/library/devops-pairs:lab",
+          "imageID": "sha256:347ebac64c7e72d30b49864e93b74daf491253ae31205b8c2f06019f170f481d",
+          "lastState": {},
+          "name": "pairs",
+          "ready": false,
+          "resources": {
+            "limits": {
+              "cpu": "1",
+              "memory": "128Mi"
+            },
+            "requests": {
+              "cpu": "250m",
+              "memory": "48Mi"
+            }
+          },
+          "restartCount": 0,
+          "started": false,
+          "state": {
+            "terminated": {
+              "containerID": "containerd://34456490135e40fd1f46b160941e1fbc3ed21cdf8611c3463c1f83a20c438558",
+              "exitCode": 0,
+              "finishedAt": "2026-11-25T20:07:43Z",
+              "reason": "Completed",
+              "startedAt": "2026-11-25T20:07:37Z"
+            }
+          },
+          "user": {
+            "linux": {
+              "gid": 0,
+              "supplementalGroups": [
+                0
+              ],
+              "uid": 0
+            }
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+              "name": "kube-api-access-p6ngw",
+              "readOnly": true,
+              "recursiveReadOnly": "Disabled"
+            }
+          ]
+        }
+      ],
+      "hostIP": "172.17.0.2",
+      "hostIPs": [
+        {
+          "ip": "172.17.0.2"
+        }
+      ],
+      "observedGeneration": 1,
+      "phase": "Succeeded",
+      "podIP": "10.42.0.11",
+      "podIPs": [
+        {
+          "ip": "10.42.0.11"
+        }
+      ],
+      "qosClass": "Burstable",
+      "startTime": "2026-11-25T20:07:37Z"
+    }
+  }
+]

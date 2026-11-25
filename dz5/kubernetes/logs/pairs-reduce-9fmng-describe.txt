@@ -1,0 +1,73 @@
+Name:             pairs-reduce-9fmng
+Namespace:        de-lab
+Priority:         0
+Service Account:  default
+Node:             lab-node/172.17.0.2
+Start Time:       Wed, 25 Nov 2026 23:07:55 +0300
+Labels:           batch.kubernetes.io/controller-uid=a252a941-0f4c-4c69-92b7-bdfa07fd446b
+                  batch.kubernetes.io/job-name=pairs-reduce
+                  controller-uid=a252a941-0f4c-4c69-92b7-bdfa07fd446b
+                  experiment=pairs-reduce
+                  job-name=pairs-reduce
+Annotations:      <none>
+Status:           Succeeded
+IP:               10.42.0.16
+IPs:
+  IP:           10.42.0.16
+Controlled By:  Job/pairs-reduce
+Containers:
+  pairs:
+    Container ID:  containerd://fa9be38ee80e6b4473c2cdc5afa55622a54b30a1b9ce3a6b352f72076e477317
+    Image:         devops-pairs:lab
+    Image ID:      sha256:347ebac64c7e72d30b49864e93b74daf491253ae31205b8c2f06019f170f481d
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      reduce
+      --parts
+      4
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Wed, 25 Nov 2026 23:07:56 +0300
+      Finished:     Wed, 25 Nov 2026 23:07:56 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:     250m
+      memory:  48Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+      S3_BUCKET:    it-vacancies
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-d4w2b (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-d4w2b:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  3s    default-scheduler  Successfully assigned de-lab/pairs-reduce-9fmng to lab-node
+  Normal  Pulled     3s    kubelet            Container image "devops-pairs:lab" already present on machine
+  Normal  Created    3s    kubelet            Created container: pairs
+  Normal  Started    3s    kubelet            Started container pairs

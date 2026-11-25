@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-oom48
+  namespace: de-lab
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        experiment: pairs-oom48
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: pairs
+        image: devops-pairs:lab
+        imagePullPolicy: Never
+        args:
+        - compute
+        - --output
+        - results/oom48.csv
+        env:
+        - name: S3_ENDPOINT
+          value: http://rustfs:9000
+        - name: S3_BUCKET
+          value: it-vacancies
+        envFrom:
+        - secretRef:
+            name: s3-credentials
+        resources:
+          requests:
+            cpu: 250m
+            memory: 32Mi
+          limits:
+            cpu: '1'
+            memory: 48Mi

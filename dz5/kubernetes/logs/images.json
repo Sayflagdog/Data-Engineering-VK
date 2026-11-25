@@ -1,0 +1,126 @@
+[
+    {
+        "Id": "sha256:0dbba1c7a83c574b5aaac2f9d59b33246141ec778bd772b58aa105042187c7fc",
+        "RepoTags": [
+            "devops-pairs:lab"
+        ],
+        "RepoDigests": [
+            "devops-pairs@sha256:0dbba1c7a83c574b5aaac2f9d59b33246141ec778bd772b58aa105042187c7fc"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-25T20:04:30.672825583Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.12",
+                "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Entrypoint": [
+                "python",
+                "/app/app.py"
+            ],
+            "WorkingDir": "/app"
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 64069090,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:100031c9cce7b091dd637c1afa21331c3448979cc0953828264b5868ec3f225e",
+                "sha256:7d9e14b92a5462bc25f27c7225ccbfd919303ad240e3e44ebacfb639f16573a6",
+                "sha256:edc46d2649b4a11db14b483cbc36296c0969b257410236b9e3a777de7d4535a9",
+                "sha256:2d83ed6643723ec4e7194dda5f8fe4b0596096857e5a59dc379a0c8d50587aa2",
+                "sha256:20cf24cd8aa4bc183793022ed40838c48676d6b4be56f366e831cc1f441daa4b",
+                "sha256:3803ef9bd40c116736754f292664cc3248c448dfd1cec3586a38dd3f18558259",
+                "sha256:bc63600b71cedc22a1a9cc6985cd010361f1ab11d7794cd3cd906ed4bd909a72",
+                "sha256:8dbb7c433e6febb224c139c8e3246851a74da511be91cdcfb749636f27844696"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-25T20:04:30.707329375Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:0dbba1c7a83c574b5aaac2f9d59b33246141ec778bd772b58aa105042187c7fc",
+            "size": 856
+        }
+    },
+    {
+        "Id": "sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c",
+        "RepoTags": [
+            "rustfs/rustfs:1.0.1"
+        ],
+        "RepoDigests": [
+            "rustfs/rustfs@sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-03T05:01:08.93474888Z",
+        "Config": {
+            "User": "rustfs",
+            "ExposedPorts": {
+                "9000/tcp": {},
+                "9001/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "RUSTFS_CONSOLE_CORS_ALLOWED_ORIGINS=*",
+                "RUSTFS_VOLUMES=/data",
+                "RUSTFS_OBS_LOGGER_LEVEL=warn",
+                "RUSTFS_OBS_LOG_DIRECTORY=/logs",
+                "RUSTFS_OBS_ENVIRONMENT=production"
+            ],
+            "Entrypoint": [
+                "/entrypoint.sh"
+            ],
+            "Cmd": [
+                "rustfs"
+            ],
+            "Volumes": {
+                "/data": {}
+            },
+            "WorkingDir": "/",
+            "Labels": {
+                "build-date": "",
+                "description": "RustFS is a distributed object storage system written in Rust, supporting erasure coding, multi-tenant management, and observability.",
+                "license": "Apache-2.0",
+                "maintainer": "RustFS Team <dev@rustfs.com>",
+                "name": "RustFS",
+                "org.opencontainers.image.title": "RustFS,org.opencontainers.image.description=RustFS distributed object storage system,org.opencontainers.image.version=1.0.1,org.opencontainers.image.revision=6de965ae3c965a78ff819fbcd7acd4aa44177d92,org.opencontainers.image.source=https://github.com/rustfs/rustfs,org.opencontainers.image.created=2026-10-03T05:00:20Z,org.opencontainers.image.build-type=release",
+                "release": "1.0.1",
+                "summary": "High-performance distributed object storage system compatible with S3 API",
+                "url": "https://rustfs.com",
+                "vcs-ref": "",
+                "vendor": "RustFS Team",
+                "version": "v1.0.1"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 105757343,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:b2848c02ac6ff53d265469b5b30f649f335e546a83330cd8916d54e65e640409",
+                "sha256:5e752a9abdb26e9bf7f68510b51eca916f791b6ed055eb9f979753076cc9ea6d",
+                "sha256:433ad4109e51b6c529b4a090e134d1ad8473bc5cb02f8c50be1595aae517e7d0",
+                "sha256:22e78faa20dc2615ef105d28e777a98d92c7e8e25ee2a63d15adecc6d8537ea6",
+                "sha256:68306f1634a872fe598f8f24bf79901a5ae61e483986312ddf1099a9e9655629",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:bb10ab97c5bf547ceec79b8e72c540cc3857dfb52c94a759a37d9e8ab1b44b94"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-25T19:54:28.302978763Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c",
+            "size": 1611
+        }
+    }
+]

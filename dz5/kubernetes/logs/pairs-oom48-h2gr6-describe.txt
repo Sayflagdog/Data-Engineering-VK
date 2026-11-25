@@ -1,0 +1,73 @@
+Name:             pairs-oom48-h2gr6
+Namespace:        de-lab
+Priority:         0
+Service Account:  default
+Node:             lab-node/172.17.0.2
+Start Time:       Wed, 25 Nov 2026 23:07:30 +0300
+Labels:           batch.kubernetes.io/controller-uid=96502fe2-6da3-42a4-b665-d9abad26567c
+                  batch.kubernetes.io/job-name=pairs-oom48
+                  controller-uid=96502fe2-6da3-42a4-b665-d9abad26567c
+                  experiment=pairs-oom48
+                  job-name=pairs-oom48
+Annotations:      <none>
+Status:           Failed
+IP:               10.42.0.10
+IPs:
+  IP:           10.42.0.10
+Controlled By:  Job/pairs-oom48
+Containers:
+  pairs:
+    Container ID:  containerd://072d553a46c47ac95ff73ab956672a122f80faef66bb6ed4cf2c60095068691e
+    Image:         devops-pairs:lab
+    Image ID:      sha256:347ebac64c7e72d30b49864e93b74daf491253ae31205b8c2f06019f170f481d
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      compute
+      --output
+      results/oom48.csv
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Wed, 25 Nov 2026 23:07:31 +0300
+      Finished:     Wed, 25 Nov 2026 23:07:35 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  48Mi
+    Requests:
+      cpu:     250m
+      memory:  32Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+      S3_BUCKET:    it-vacancies
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-xgbk2 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-xgbk2:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6s    default-scheduler  Successfully assigned de-lab/pairs-oom48-h2gr6 to lab-node
+  Normal  Pulled     6s    kubelet            Container image "devops-pairs:lab" already present on machine
+  Normal  Created    6s    kubelet            Created container: pairs
+  Normal  Started    6s    kubelet            Started container pairs

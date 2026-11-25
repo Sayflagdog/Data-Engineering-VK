@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-parallel
+  namespace: de-lab
+spec:
+  backoffLimit: 4
+  template:
+    metadata:
+      labels:
+        experiment: pairs-parallel
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: pairs
+        image: devops-pairs:lab
+        imagePullPolicy: Never
+        args:
+        - compute
+        env:
+        - name: S3_ENDPOINT
+          value: http://rustfs:9000
+        - name: S3_BUCKET
+          value: it-vacancies
+        envFrom:
+        - secretRef:
+            name: s3-credentials
+        resources:
+          requests:
+            cpu: 250m
+            memory: 48Mi
+          limits:
+            cpu: '1'
+            memory: 128Mi
+  completionMode: Indexed
+  completions: 4
+  parallelism: 2

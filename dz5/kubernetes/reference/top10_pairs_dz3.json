@@ -1,0 +1,72 @@
+[
+  {
+    "skills": [
+      "docker",
+      "linux"
+    ],
+    "frequency": 1607
+  },
+  {
+    "skills": [
+      "docker",
+      "kubernetes"
+    ],
+    "frequency": 1552
+  },
+  {
+    "skills": [
+      "kubernetes",
+      "linux"
+    ],
+    "frequency": 1441
+  },
+  {
+    "skills": [
+      "ansible",
+      "linux"
+    ],
+    "frequency": 1100
+  },
+  {
+    "skills": [
+      "devops",
+      "linux"
+    ],
+    "frequency": 1041
+  },
+  {
+    "skills": [
+      "devops",
+      "docker"
+    ],
+    "frequency": 1000
+  },
+  {
+    "skills": [
+      "ansible",
+      "docker"
+    ],
+    "frequency": 992
+  },
+  {
+    "skills": [
+      "devops",
+      "kubernetes"
+    ],
+    "frequency": 976
+  },
+  {
+    "skills": [
+      "linux",
+      "python"
+    ],
+    "frequency": 937
+  },
+  {
+    "skills": [
+      "ansible",
+      "kubernetes"
+    ],
+    "frequency": 925
+  }
+]

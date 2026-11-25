@@ -1,0 +1,5 @@
+{"stage": "start", "key": "raw/it_vacancies_2024.csv", "output": "results/oom48.csv", "index": null, "cgroup": {"memory.peak": "50118656", "memory.current": "49606656", "memory.max": "50331648", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0", "cpu.max": "100000 100000", "ru_maxrss_bytes": 50061312}}
+{"stage": "progress", "selected": 1000, "emissions": 25770}
+{"stage": "progress", "selected": 2000, "emissions": 54975}
+{"stage": "progress", "selected": 3000, "emissions": 77802}
+{"stage": "progress", "selected": 4000, "emissions": 100846}

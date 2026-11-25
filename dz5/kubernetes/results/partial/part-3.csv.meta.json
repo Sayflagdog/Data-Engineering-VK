@@ -1,0 +1,1 @@
+{"selected_rows": 1630, "total_rows": 57347, "unique_pairs": 11223, "pair_occurrences": 43684, "elapsed_s": 1.964569666999978, "cgroup": {"memory.peak": "66314240", "memory.current": "61673472", "memory.max": "134217728", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0", "cpu.max": "100000 100000", "ru_maxrss_bytes": 54964224}}

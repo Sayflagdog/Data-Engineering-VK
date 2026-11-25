@@ -1,0 +1,13 @@
+CPU allocatable 1900 existing 200 low 1600 pending/high 200
+Traceback (most recent call last):
+  File "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/run_scheduling.py", line 43, in <module>
+    save('scheduling-wait-apply.txt',create('08-wait.yaml',pod('cpu-wait',200,'lab-low','Never')))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/run_scheduling.py", line 21, in create
+    return k('apply','-f',str(p)).stdout
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/run_experiments.py", line 15, in k
+    if check and r.returncode:raise RuntimeError(r.stdout+r.stderr)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error from server (Forbidden): error when creating "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/k8s/08-wait.yaml": pods "cpu-wait" is forbidden: the string value of PreemptionPolicy (Never) must not be provided in pod spec; priority admission controller computed PreemptLowerPriority from the given PriorityClass name
+

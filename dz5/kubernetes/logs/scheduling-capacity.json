@@ -1,0 +1,20 @@
+{
+  "allocatable_cpu_m": 1900,
+  "existing_requests_m": 200,
+  "pods": [
+    {
+      "pod": "rustfs-0",
+      "cpu_m": 100
+    },
+    {
+      "pod": "coredns-7896679cc-pw98x",
+      "cpu_m": 100
+    },
+    {
+      "pod": "local-path-provisioner-578895bd58-9klf8",
+      "cpu_m": 0
+    }
+  ],
+  "blocker_request_m": 1600,
+  "remaining_m": 100
+}

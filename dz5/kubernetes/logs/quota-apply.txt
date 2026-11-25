@@ -1,0 +1,2 @@
+namespace/de-quota created
+resourcequota/compute-budget created

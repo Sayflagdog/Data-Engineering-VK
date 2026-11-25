@@ -1,0 +1,5 @@
+rustfs.log
+833388	/data/disk1
+833388	/data/disk2
+833388	/data/disk3
+833388	/data/disk4

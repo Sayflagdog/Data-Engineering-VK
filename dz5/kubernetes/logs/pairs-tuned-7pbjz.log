@@ -1,0 +1,9 @@
+{"stage": "start", "key": "raw/it_vacancies_2024.csv", "output": "results/single.csv", "index": null, "cgroup": {"memory.peak": "56139776", "memory.current": "56139776", "memory.max": "134217728", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0", "cpu.max": "100000 100000", "ru_maxrss_bytes": 50102272}}
+{"stage": "progress", "selected": 1000, "emissions": 25770}
+{"stage": "progress", "selected": 2000, "emissions": 54975}
+{"stage": "progress", "selected": 3000, "emissions": 77802}
+{"stage": "progress", "selected": 4000, "emissions": 100846}
+{"stage": "progress", "selected": 5000, "emissions": 132632}
+{"stage": "progress", "selected": 6000, "emissions": 161735}
+{"stage": "counted", "total_rows": 229388, "selected_rows": 6503, "unique_pairs": 25987, "pair_occurrences": 177876, "elapsed_s": 5.108432085000004, "cgroup": {"memory.peak": "64835584", "memory.current": "64831488", "memory.max": "134217728", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0", "cpu.max": "100000 100000", "ru_maxrss_bytes": 66416640}}
+{"stage": "complete", "output": "results/single.csv", "selected_rows": 6503, "total_rows": 229388, "unique_pairs": 25987, "pair_occurrences": 177876, "elapsed_s": 5.20921721000002, "cgroup": {"memory.peak": "69390336", "memory.current": "67411968", "memory.max": "134217728", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0", "cpu.max": "100000 100000", "ru_maxrss_bytes": 69169152}}

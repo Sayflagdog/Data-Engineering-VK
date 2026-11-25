@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cpu-low
+  namespace: de-lab
+spec:
+  restartPolicy: Never
+  terminationGracePeriodSeconds: 1
+  priorityClassName: lab-low
+  containers:
+  - name: sleep
+    image: devops-pairs:lab
+    imagePullPolicy: Never
+    command:
+    - python
+    - -c
+    - import time; time.sleep(600)
+    resources:
+      requests:
+        cpu: 1600m
+        memory: 32Mi
+      limits:
+        cpu: '2'
+        memory: 64Mi

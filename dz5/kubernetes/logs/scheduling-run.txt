@@ -1,0 +1,5 @@
+CPU allocatable 1900 existing 200 low 1600 pending/high 200
+Observed Pending: Insufficient cpu
+Observed preemption: Preempted by pod ae42b1cf-cb64-4027-8174-2093202998d2 on node lab-node
+Observed quota rejection: Error from server (Forbidden): error when creating "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/k8s/12-quota-second.yaml": pods "quota-second" is forbidden: exceeded quota: compute-budget, requested: requests.cpu=200m, used: requests.cpu=500m, limited: requests.cpu=600m
+Quota resources released; second Pod admitted and Ready

@@ -1,0 +1,1 @@
+Error from server (Forbidden): error when creating "/Users/makar/Documents//2026-11-25/xa0-x43e-kubernetes-scheduling-kubernetes-yarn/work/lab/k8s/12-quota-second.yaml": pods "quota-second" is forbidden: exceeded quota: compute-budget, requested: requests.cpu=200m, used: requests.cpu=500m, limited: requests.cpu=600m

@@ -1,0 +1,4 @@
+de-k3s-lab: exited
+No running Docker containers after cleanup.
+Docker resource limits unchanged: NCPU=2, MemTotal=2069258240.
+Persistent data retained in the stopped container.

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: de-quota
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute-budget
+  namespace: de-quota
+spec:
+  hard:
+    requests.cpu: 600m
+    requests.memory: 512Mi
+    limits.cpu: '2'
+    limits.memory: 512Mi
+    pods: '2'

@@ -1,0 +1,7 @@
+NAME             STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES             SELECTOR
+pairs-oom        Complete   1/1           8s         3m4s    pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=74a96359-438e-426a-b153-3c7e4df86175
+pairs-oom48      Failed     0/1           2m29s      2m29s   pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=96502fe2-6da3-42a4-b665-d9abad26567c
+pairs-parallel   Complete   4/4           10s        2m13s   pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=826e726a-3956-411a-b9d9-847c32479524
+pairs-profile    Complete   1/1           8s         4m2s    pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=3e7e3f6b-c3ba-461a-adba-32b0979295c3
+pairs-reduce     Complete   1/1           4s         2m4s    pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=a252a941-0f4c-4c69-92b7-bdfa07fd446b
+pairs-tuned      Complete   1/1           9s         2m22s   pairs        devops-pairs:lab   batch.kubernetes.io/controller-uid=6174e766-b360-4757-b3c7-0446dc36a432

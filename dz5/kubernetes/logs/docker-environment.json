@@ -1,0 +1,10 @@
+{
+  "ServerVersion": "29.1.3",
+  "Architecture": "aarch64",
+  "NCPU": 2,
+  "MemTotal": 2069258240,
+  "OperatingSystem": "Docker Desktop",
+  "KernelVersion": "6.12.54-linuxkit",
+  "Driver": "overlayfs",
+  "CgroupVersion": "2"
+}

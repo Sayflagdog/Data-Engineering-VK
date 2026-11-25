@@ -1,0 +1,73 @@
+Name:             pairs-parallel-3-pnv6h
+Namespace:        de-lab
+Priority:         0
+Service Account:  default
+Node:             lab-node/172.17.0.2
+Start Time:       Wed, 25 Nov 2026 23:07:51 +0300
+Labels:           batch.kubernetes.io/controller-uid=826e726a-3956-411a-b9d9-847c32479524
+                  batch.kubernetes.io/job-completion-index=3
+                  batch.kubernetes.io/job-name=pairs-parallel
+                  controller-uid=826e726a-3956-411a-b9d9-847c32479524
+                  experiment=pairs-parallel
+                  job-name=pairs-parallel
+Annotations:      batch.kubernetes.io/job-completion-index: 3
+Status:           Succeeded
+IP:               10.42.0.14
+IPs:
+  IP:           10.42.0.14
+Controlled By:  Job/pairs-parallel
+Containers:
+  pairs:
+    Container ID:  containerd://e6bfec5418eac2e0e3d546f74b40062e872bcf3bc39254c7e5ee5b2c684e6db3
+    Image:         devops-pairs:lab
+    Image ID:      sha256:347ebac64c7e72d30b49864e93b74daf491253ae31205b8c2f06019f170f481d
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      compute
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Wed, 25 Nov 2026 23:07:51 +0300
+      Finished:     Wed, 25 Nov 2026 23:07:53 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:     250m
+      memory:  48Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:           http://rustfs:9000
+      S3_BUCKET:             it-vacancies
+      JOB_COMPLETION_INDEX:   (v1:metadata.labels['batch.kubernetes.io/job-completion-index'])
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-w2jw8 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-w2jw8:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  4s    default-scheduler  Successfully assigned de-lab/pairs-parallel-3-pnv6h to lab-node
+  Normal  Pulled     4s    kubelet            Container image "devops-pairs:lab" already present on machine
+  Normal  Created    4s    kubelet            Created container: pairs
+  Normal  Started    4s    kubelet            Started container pairs

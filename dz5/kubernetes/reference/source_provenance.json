@@ -1,0 +1,10 @@
+{
+  "source": "dz3/src/pipeline.py",
+  "original_sha256": "676a46bc532326a25d3191d61a9544d89e7efb7955ff464f027259181eeae8bc",
+  "reused": [
+    "PATTERN",
+    "EXPECTED_SHA",
+    "selected",
+    "skills"
+  ]
+}

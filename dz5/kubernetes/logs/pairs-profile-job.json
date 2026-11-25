@@ -1,0 +1,121 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"pairs-profile\",\"namespace\":\"de-lab\"},\"spec\":{\"backoffLimit\":0,\"template\":{\"metadata\":{\"labels\":{\"experiment\":\"pairs-profile\"}},\"spec\":{\"containers\":[{\"args\":[\"compute\",\"--output\",\"results/profile.csv\"],\"env\":[{\"name\":\"S3_ENDPOINT\",\"value\":\"http://rustfs:9000\"},{\"name\":\"S3_BUCKET\",\"value\":\"it-vacancies\"}],\"envFrom\":[{\"secretRef\":{\"name\":\"s3-credentials\"}}],\"image\":\"devops-pairs:lab\",\"imagePullPolicy\":\"Never\",\"name\":\"pairs\",\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"384Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"48Mi\"}}}],\"restartPolicy\":\"Never\"}}}}\n"
+    },
+    "creationTimestamp": "2026-11-25T20:05:57Z",
+    "generation": 1,
+    "labels": {
+      "batch.kubernetes.io/controller-uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3",
+      "batch.kubernetes.io/job-name": "pairs-profile",
+      "controller-uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3",
+      "experiment": "pairs-profile",
+      "job-name": "pairs-profile"
+    },
+    "name": "pairs-profile",
+    "namespace": "de-lab",
+    "resourceVersion": "638",
+    "uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "completionMode": "NonIndexed",
+    "completions": 1,
+    "manualSelector": false,
+    "parallelism": 1,
+    "podReplacementPolicy": "TerminatingOrFailed",
+    "selector": {
+      "matchLabels": {
+        "batch.kubernetes.io/controller-uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3"
+      }
+    },
+    "suspend": false,
+    "template": {
+      "metadata": {
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3",
+          "batch.kubernetes.io/job-name": "pairs-profile",
+          "controller-uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3",
+          "experiment": "pairs-profile",
+          "job-name": "pairs-profile"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "args": [
+              "compute",
+              "--output",
+              "results/profile.csv"
+            ],
+            "env": [
+              {
+                "name": "S3_ENDPOINT",
+                "value": "http://rustfs:9000"
+              },
+              {
+                "name": "S3_BUCKET",
+                "value": "it-vacancies"
+              }
+            ],
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "s3-credentials"
+                }
+              }
+            ],
+            "image": "devops-pairs:lab",
+            "imagePullPolicy": "Never",
+            "name": "pairs",
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "384Mi"
+              },
+              "requests": {
+                "cpu": "250m",
+                "memory": "48Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 30
+      }
+    }
+  },
+  "status": {
+    "completionTime": "2026-11-25T20:06:05Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-11-25T20:06:05Z",
+        "lastTransitionTime": "2026-11-25T20:06:05Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-11-25T20:06:05Z",
+        "lastTransitionTime": "2026-11-25T20:06:05Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-11-25T20:05:57Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}

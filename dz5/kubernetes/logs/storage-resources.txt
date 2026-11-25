@@ -1,0 +1,8 @@
+NAME           READY   STATUS    RESTARTS   AGE   IP          NODE       NOMINATED NODE   READINESS GATES
+pod/rustfs-0   1/1     Running   0          74s   10.42.0.7   lab-node   <none>           <none>
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/data-rustfs-0   Bound    pvc-f6f72b1c-8078-4c04-b8e5-425907afa4d6   10Gi       RWO            local-path     <unset>                 74s   Filesystem
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/rustfs   ClusterIP   10.43.200.21   <none>        9000/TCP   74s   app=rustfs

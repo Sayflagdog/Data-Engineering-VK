@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "file": "profile.csv",
+      "pair_keys": 25987,
+      "pair_occurrences": 177876,
+      "compared_keys": 25987,
+      "mismatches": 0,
+      "byte_identical": true,
+      "sha256": "3a03c48a8b38969486eedc7cc8af01ac935bda7cf5ed74134f325e5ba9175378"
+    },
+    {
+      "file": "oom.csv",
+      "pair_keys": 25987,
+      "pair_occurrences": 177876,
+      "compared_keys": 25987,
+      "mismatches": 0,
+      "byte_identical": true,
+      "sha256": "3a03c48a8b38969486eedc7cc8af01ac935bda7cf5ed74134f325e5ba9175378"
+    },
+    {
+      "file": "single.csv",
+      "pair_keys": 25987,
+      "pair_occurrences": 177876,
+      "compared_keys": 25987,
+      "mismatches": 0,
+      "byte_identical": true,
+      "sha256": "3a03c48a8b38969486eedc7cc8af01ac935bda7cf5ed74134f325e5ba9175378"
+    },
+    {
+      "file": "parallel.csv",
+      "pair_keys": 25987,
+      "pair_occurrences": 177876,
+      "compared_keys": 25987,
+      "mismatches": 0,
+      "byte_identical": true,
+      "sha256": "3a03c48a8b38969486eedc7cc8af01ac935bda7cf5ed74134f325e5ba9175378"
+    }
+  ],
+  "parts_rows": [
+    1652,
+    1578,
+    1643,
+    1630
+  ]
+}

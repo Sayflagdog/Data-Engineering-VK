@@ -1,0 +1,8 @@
+Initializing data directories: /data/disk1 /data/disk2 /data/disk3 /data/disk4
+  mkdir -p /data/disk1
+  mkdir -p /data/disk2
+  mkdir -p /data/disk3
+  mkdir -p /data/disk4
+Initializing log directory: /tmp/rustfs-logs
+  mkdir -p /tmp/rustfs-logs
+Starting: /usr/bin/rustfs  /data/disk1 /data/disk2 /data/disk3 /data/disk4

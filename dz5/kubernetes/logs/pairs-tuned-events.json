@@ -1,0 +1,1052 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "540",
+        "uid": "f6f72b1c-8078-4c04-b8e5-425907afa4d6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:51Z",
+      "message": "waiting for first consumer to be created before binding",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:51Z",
+        "name": "data-rustfs-0.18eb625dd049dbbe",
+        "namespace": "de-lab",
+        "resourceVersion": "547",
+        "uid": "0d90f9fb-0b03-4500-afe6-c0fa63cd5497"
+      },
+      "reason": "WaitForFirstConsumer",
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 2,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "546",
+        "uid": "f6f72b1c-8078-4c04-b8e5-425907afa4d6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:54Z",
+      "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:51Z",
+        "name": "data-rustfs-0.18eb625dd188a835",
+        "namespace": "de-lab",
+        "resourceVersion": "554",
+        "uid": "bcfae72e-393c-4af5-9018-116e2ee750c3"
+      },
+      "reason": "ExternalProvisioning",
+      "reportingComponent": "persistentvolume-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "persistentvolume-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:51Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "546",
+        "uid": "f6f72b1c-8078-4c04-b8e5-425907afa4d6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:51Z",
+      "message": "External provisioner is provisioning volume for claim \"de-lab/data-rustfs-0\"",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:51Z",
+        "name": "data-rustfs-0.18eb625dd2b3f90c",
+        "namespace": "de-lab",
+        "resourceVersion": "550",
+        "uid": "d993c706-d118-4a43-8c32-815d87b87154"
+      },
+      "reason": "Provisioning",
+      "reportingComponent": "rancher.io/local-path_local-path-provisioner-578895bd58-9klf8_c010000b-886f-460d-8b3c-73ea45aa9e45",
+      "reportingInstance": "",
+      "source": {
+        "component": "rancher.io/local-path_local-path-provisioner-578895bd58-9klf8_c010000b-886f-460d-8b3c-73ea45aa9e45"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "PersistentVolumeClaim",
+        "name": "data-rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "546",
+        "uid": "f6f72b1c-8078-4c04-b8e5-425907afa4d6"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:57Z",
+      "message": "Successfully provisioned volume pvc-f6f72b1c-8078-4c04-b8e5-425907afa4d6",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:57Z",
+        "name": "data-rustfs-0.18eb625f3f3eb627",
+        "namespace": "de-lab",
+        "resourceVersion": "565",
+        "uid": "463477d0-e83b-44be-838f-2e0570cf440a"
+      },
+      "reason": "ProvisioningSucceeded",
+      "reportingComponent": "rancher.io/local-path_local-path-provisioner-578895bd58-9klf8_c010000b-886f-460d-8b3c-73ea45aa9e45",
+      "reportingInstance": "",
+      "source": {
+        "component": "rancher.io/local-path_local-path-provisioner-578895bd58-9klf8_c010000b-886f-460d-8b3c-73ea45aa9e45"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-11-25T20:06:55.171204Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "pairs-oom-mn24f",
+        "namespace": "de-lab",
+        "resourceVersion": "657",
+        "uid": "7258a98c-20b3-4623-9c07-976d4b7b9314"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned de-lab/pairs-oom-mn24f to lab-node",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:55Z",
+        "name": "pairs-oom-mn24f.18eb628893c06d0f",
+        "namespace": "de-lab",
+        "resourceVersion": "661",
+        "uid": "fd220368-4360-4e1c-84ee-8e5f4db8ae3b"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-c2cf6753ea5e",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:06:55Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom-mn24f",
+        "namespace": "de-lab",
+        "resourceVersion": "658",
+        "uid": "7258a98c-20b3-4623-9c07-976d4b7b9314"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:06:55Z",
+      "message": "Container image \"devops-pairs:lab\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:55Z",
+        "name": "pairs-oom-mn24f.18eb6288aaa600b3",
+        "namespace": "de-lab",
+        "resourceVersion": "663",
+        "uid": "b5d694bb-2f8c-4336-a576-12aa6a6f61e0"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:06:55Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom-mn24f",
+        "namespace": "de-lab",
+        "resourceVersion": "658",
+        "uid": "7258a98c-20b3-4623-9c07-976d4b7b9314"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:06:55Z",
+      "message": "Created container: pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:55Z",
+        "name": "pairs-oom-mn24f.18eb6288ab32abc5",
+        "namespace": "de-lab",
+        "resourceVersion": "664",
+        "uid": "60ffe35b-3c81-4f77-b78c-05b9b4a763a9"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:06:55Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom-mn24f",
+        "namespace": "de-lab",
+        "resourceVersion": "658",
+        "uid": "7258a98c-20b3-4623-9c07-976d4b7b9314"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:06:55Z",
+      "message": "Started container pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:55Z",
+        "name": "pairs-oom-mn24f.18eb6288acfd12d8",
+        "namespace": "de-lab",
+        "resourceVersion": "665",
+        "uid": "2b34da9f-c896-492e-b762-a7e5dabee530"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:06:55Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-oom",
+        "namespace": "de-lab",
+        "resourceVersion": "656",
+        "uid": "74a96359-438e-426a-b153-3c7e4df86175"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:06:55Z",
+      "message": "Created pod: pairs-oom-mn24f",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:55Z",
+        "name": "pairs-oom.18eb62889360ad2e",
+        "namespace": "de-lab",
+        "resourceVersion": "660",
+        "uid": "35e8e0fc-3a4e-4de5-9427-6640703afd29"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:03Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-oom",
+        "namespace": "de-lab",
+        "resourceVersion": "674",
+        "uid": "74a96359-438e-426a-b153-3c7e4df86175"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:03Z",
+      "message": "Job completed",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:03Z",
+        "name": "pairs-oom.18eb628aa069d5c5",
+        "namespace": "de-lab",
+        "resourceVersion": "677",
+        "uid": "64974586-1f59-4cc0-98c9-30e9b9b4505c"
+      },
+      "reason": "Completed",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-11-25T20:07:30.722959Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "pairs-oom48-h2gr6",
+        "namespace": "de-lab",
+        "resourceVersion": "686",
+        "uid": "5568d3f2-7bdb-48b4-92dd-7d43ef563b5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned de-lab/pairs-oom48-h2gr6 to lab-node",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:30Z",
+        "name": "pairs-oom48-h2gr6.18eb6290dacd2be4",
+        "namespace": "de-lab",
+        "resourceVersion": "690",
+        "uid": "81a67610-a069-4b9e-8e8c-f07611958b4c"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-c2cf6753ea5e",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:31Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom48-h2gr6",
+        "namespace": "de-lab",
+        "resourceVersion": "688",
+        "uid": "5568d3f2-7bdb-48b4-92dd-7d43ef563b5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:31Z",
+      "message": "Container image \"devops-pairs:lab\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:31Z",
+        "name": "pairs-oom48-h2gr6.18eb6290f1c1bba1",
+        "namespace": "de-lab",
+        "resourceVersion": "692",
+        "uid": "9d3ce5d9-c0a9-438c-92e6-7505b43197f0"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:31Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom48-h2gr6",
+        "namespace": "de-lab",
+        "resourceVersion": "688",
+        "uid": "5568d3f2-7bdb-48b4-92dd-7d43ef563b5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:31Z",
+      "message": "Created container: pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:31Z",
+        "name": "pairs-oom48-h2gr6.18eb6290f2496931",
+        "namespace": "de-lab",
+        "resourceVersion": "693",
+        "uid": "a8f442b4-c42e-4bcd-a933-4b8c619dde50"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:31Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-oom48-h2gr6",
+        "namespace": "de-lab",
+        "resourceVersion": "688",
+        "uid": "5568d3f2-7bdb-48b4-92dd-7d43ef563b5a"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:31Z",
+      "message": "Started container pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:31Z",
+        "name": "pairs-oom48-h2gr6.18eb6290f437d6c2",
+        "namespace": "de-lab",
+        "resourceVersion": "694",
+        "uid": "65c29a4a-14a7-4c87-9786-4020d0528905"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:30Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-oom48",
+        "namespace": "de-lab",
+        "resourceVersion": "685",
+        "uid": "96502fe2-6da3-42a4-b665-d9abad26567c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:30Z",
+      "message": "Created pod: pairs-oom48-h2gr6",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:30Z",
+        "name": "pairs-oom48.18eb6290da74d35a",
+        "namespace": "de-lab",
+        "resourceVersion": "687",
+        "uid": "3e94afdd-378d-4b5a-ace6-bb2901b9ca2d"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:38Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-oom48",
+        "namespace": "de-lab",
+        "resourceVersion": "714",
+        "uid": "96502fe2-6da3-42a4-b665-d9abad26567c"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:38Z",
+      "message": "Job has reached the specified backoff limit",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:38Z",
+        "name": "pairs-oom48.18eb629290c01703",
+        "namespace": "de-lab",
+        "resourceVersion": "717",
+        "uid": "6d0eec61-6e1a-4f25-b5f0-62e296dfde42"
+      },
+      "reason": "BackoffLimitExceeded",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Warning"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-11-25T20:05:57.500832Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "pairs-profile-7vwhp",
+        "namespace": "de-lab",
+        "resourceVersion": "620",
+        "uid": "198420fd-c561-4d5a-bddd-269183598064"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned de-lab/pairs-profile-7vwhp to lab-node",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:05:57Z",
+        "name": "pairs-profile-7vwhp.18eb627b26545ce8",
+        "namespace": "de-lab",
+        "resourceVersion": "624",
+        "uid": "3f56c79e-238b-4832-8a33-ad9964f67458"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-c2cf6753ea5e",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:05:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-profile-7vwhp",
+        "namespace": "de-lab",
+        "resourceVersion": "621",
+        "uid": "198420fd-c561-4d5a-bddd-269183598064"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:05:57Z",
+      "message": "Container image \"devops-pairs:lab\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:05:57Z",
+        "name": "pairs-profile-7vwhp.18eb627b3cb7a567",
+        "namespace": "de-lab",
+        "resourceVersion": "626",
+        "uid": "6958ccf4-0191-469a-9bf2-31b22093f9a0"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:05:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-profile-7vwhp",
+        "namespace": "de-lab",
+        "resourceVersion": "621",
+        "uid": "198420fd-c561-4d5a-bddd-269183598064"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:05:57Z",
+      "message": "Created container: pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:05:57Z",
+        "name": "pairs-profile-7vwhp.18eb627b3d779a07",
+        "namespace": "de-lab",
+        "resourceVersion": "627",
+        "uid": "bbd4cc7f-9c4b-4d41-b2bd-35bf7ed8049b"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:05:57Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-profile-7vwhp",
+        "namespace": "de-lab",
+        "resourceVersion": "621",
+        "uid": "198420fd-c561-4d5a-bddd-269183598064"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:05:57Z",
+      "message": "Started container pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:05:57Z",
+        "name": "pairs-profile-7vwhp.18eb627b3ec49849",
+        "namespace": "de-lab",
+        "resourceVersion": "628",
+        "uid": "e38033e8-4fc5-4f73-8f1b-237058d8380f"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:05:57Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-profile",
+        "namespace": "de-lab",
+        "resourceVersion": "619",
+        "uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:05:57Z",
+      "message": "Created pod: pairs-profile-7vwhp",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:05:57Z",
+        "name": "pairs-profile.18eb627b25f5a653",
+        "namespace": "de-lab",
+        "resourceVersion": "622",
+        "uid": "f060ab8f-aa8f-40ed-b35e-490b75e22ecf"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:06:05Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-profile",
+        "namespace": "de-lab",
+        "resourceVersion": "636",
+        "uid": "3e7e3f6b-c3ba-461a-adba-32b0979295c3"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:06:05Z",
+      "message": "Job completed",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:06:05Z",
+        "name": "pairs-profile.18eb627d17418152",
+        "namespace": "de-lab",
+        "resourceVersion": "639",
+        "uid": "95b682f8-8d63-4a1a-aa29-5d35c4fe652e"
+      },
+      "reason": "Completed",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-11-25T20:07:37.396380Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "pairs-tuned-7pbjz",
+        "namespace": "de-lab",
+        "resourceVersion": "704",
+        "uid": "91fbe8dc-5217-48f7-968b-45552ed0b059"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned de-lab/pairs-tuned-7pbjz to lab-node",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:37Z",
+        "name": "pairs-tuned-7pbjz.18eb629268917e32",
+        "namespace": "de-lab",
+        "resourceVersion": "708",
+        "uid": "8f585d98-94c0-48c7-95a7-cb47c3e74107"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-c2cf6753ea5e",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:37Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-tuned-7pbjz",
+        "namespace": "de-lab",
+        "resourceVersion": "705",
+        "uid": "91fbe8dc-5217-48f7-968b-45552ed0b059"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:37Z",
+      "message": "Container image \"devops-pairs:lab\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:37Z",
+        "name": "pairs-tuned-7pbjz.18eb62927e296c19",
+        "namespace": "de-lab",
+        "resourceVersion": "710",
+        "uid": "6ab4ca13-bfe2-4858-bec9-33d8033c2d66"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:37Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-tuned-7pbjz",
+        "namespace": "de-lab",
+        "resourceVersion": "705",
+        "uid": "91fbe8dc-5217-48f7-968b-45552ed0b059"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:37Z",
+      "message": "Created container: pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:37Z",
+        "name": "pairs-tuned-7pbjz.18eb62927ea24eb6",
+        "namespace": "de-lab",
+        "resourceVersion": "711",
+        "uid": "350cbf2f-2226-48f2-ae6a-18c7b819c850"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:37Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{pairs}",
+        "kind": "Pod",
+        "name": "pairs-tuned-7pbjz",
+        "namespace": "de-lab",
+        "resourceVersion": "705",
+        "uid": "91fbe8dc-5217-48f7-968b-45552ed0b059"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:37Z",
+      "message": "Started container pairs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:37Z",
+        "name": "pairs-tuned-7pbjz.18eb62927ff91587",
+        "namespace": "de-lab",
+        "resourceVersion": "712",
+        "uid": "a8040a0f-d748-4e6c-b3db-509b41a88587"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:07:37Z",
+      "involvedObject": {
+        "apiVersion": "batch/v1",
+        "kind": "Job",
+        "name": "pairs-tuned",
+        "namespace": "de-lab",
+        "resourceVersion": "703",
+        "uid": "6174e766-b360-4757-b3c7-0446dc36a432"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:07:37Z",
+      "message": "Created pod: pairs-tuned-7pbjz",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:07:37Z",
+        "name": "pairs-tuned.18eb629268214fef",
+        "namespace": "de-lab",
+        "resourceVersion": "706",
+        "uid": "5250abeb-c1b4-4070-9ace-10449a8319ec"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "job-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "job-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "action": "Binding",
+      "apiVersion": "v1",
+      "eventTime": "2026-11-25T20:03:58.527379Z",
+      "firstTimestamp": null,
+      "involvedObject": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "name": "rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "541",
+        "uid": "c1cdfdbc-b9ae-4581-8061-b4d2dc5b4c53"
+      },
+      "kind": "Event",
+      "lastTimestamp": null,
+      "message": "Successfully assigned de-lab/rustfs-0 to lab-node",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:58Z",
+        "name": "rustfs-0.18eb625f72f589a3",
+        "namespace": "de-lab",
+        "resourceVersion": "569",
+        "uid": "35765d18-ec4b-4518-9481-1a883fed40d7"
+      },
+      "reason": "Scheduled",
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": "default-scheduler-c2cf6753ea5e",
+      "source": {},
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:58Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{rustfs}",
+        "kind": "Pod",
+        "name": "rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "568",
+        "uid": "c1cdfdbc-b9ae-4581-8061-b4d2dc5b4c53"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:58Z",
+      "message": "Container image \"rustfs/rustfs:1.0.1\" already present on machine",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:58Z",
+        "name": "rustfs-0.18eb625f889f4746",
+        "namespace": "de-lab",
+        "resourceVersion": "572",
+        "uid": "6d3a0c93-181d-4a84-a226-11f9c428811e"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:58Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{rustfs}",
+        "kind": "Pod",
+        "name": "rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "568",
+        "uid": "c1cdfdbc-b9ae-4581-8061-b4d2dc5b4c53"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:58Z",
+      "message": "Created container: rustfs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:58Z",
+        "name": "rustfs-0.18eb625f8913d842",
+        "namespace": "de-lab",
+        "resourceVersion": "573",
+        "uid": "38b9e1fa-505e-40fd-a04a-41a0b15b271f"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:58Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{rustfs}",
+        "kind": "Pod",
+        "name": "rustfs-0",
+        "namespace": "de-lab",
+        "resourceVersion": "568",
+        "uid": "c1cdfdbc-b9ae-4581-8061-b4d2dc5b4c53"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:58Z",
+      "message": "Started container rustfs",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:58Z",
+        "name": "rustfs-0.18eb625f8a664b53",
+        "namespace": "de-lab",
+        "resourceVersion": "574",
+        "uid": "f936ea69-6725-4331-8f43-1ae20c9305b0"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "lab-node",
+      "source": {
+        "component": "kubelet",
+        "host": "lab-node"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:51Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "name": "rustfs",
+        "namespace": "de-lab",
+        "resourceVersion": "538",
+        "uid": "14c33f44-75d6-475a-b61d-eca5b8d8f0f9"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:51Z",
+      "message": "create Claim data-rustfs-0 Pod rustfs-0 in StatefulSet rustfs success",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:51Z",
+        "name": "rustfs.18eb625dd05ab5b5",
+        "namespace": "de-lab",
+        "resourceVersion": "542",
+        "uid": "752a6404-3812-4daf-a1e0-e00fefcf03c4"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "statefulset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "statefulset-controller"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "eventTime": null,
+      "firstTimestamp": "2026-11-25T20:03:51Z",
+      "involvedObject": {
+        "apiVersion": "apps/v1",
+        "kind": "StatefulSet",
+        "name": "rustfs",
+        "namespace": "de-lab",
+        "resourceVersion": "538",
+        "uid": "14c33f44-75d6-475a-b61d-eca5b8d8f0f9"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-11-25T20:03:51Z",
+      "message": "create Pod rustfs-0 in StatefulSet rustfs successful",
+      "metadata": {
+        "creationTimestamp": "2026-11-25T20:03:51Z",
+        "name": "rustfs.18eb625dd091e2de",
+        "namespace": "de-lab",
+        "resourceVersion": "543",
+        "uid": "4e79e182-7ccf-4611-81f0-fa2f18abd078"
+      },
+      "reason": "SuccessfulCreate",
+      "reportingComponent": "statefulset-controller",
+      "reportingInstance": "",
+      "source": {
+        "component": "statefulset-controller"
+      },
+      "type": "Normal"
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}

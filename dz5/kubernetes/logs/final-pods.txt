@@ -1,0 +1,11 @@
+NAME                     READY   STATUS      RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pairs-oom-mn24f          0/1     Completed   0          3m4s    10.42.0.9    lab-node   <none>           <none>
+pairs-oom48-h2gr6        0/1     OOMKilled   0          2m29s   10.42.0.10   lab-node   <none>           <none>
+pairs-parallel-0-sjjdz   0/1     Completed   0          2m13s   10.42.0.12   lab-node   <none>           <none>
+pairs-parallel-1-5fmvp   0/1     Completed   0          2m13s   10.42.0.13   lab-node   <none>           <none>
+pairs-parallel-2-wprr7   0/1     Completed   0          2m8s    10.42.0.15   lab-node   <none>           <none>
+pairs-parallel-3-pnv6h   0/1     Completed   0          2m8s    10.42.0.14   lab-node   <none>           <none>
+pairs-profile-7vwhp      0/1     Completed   0          4m2s    10.42.0.8    lab-node   <none>           <none>
+pairs-reduce-9fmng       0/1     Completed   0          2m4s    10.42.0.16   lab-node   <none>           <none>
+pairs-tuned-7pbjz        0/1     Completed   0          2m22s   10.42.0.11   lab-node   <none>           <none>
+rustfs-0                 1/1     Running     0          6m8s    10.42.0.7    lab-node   <none>           <none>
