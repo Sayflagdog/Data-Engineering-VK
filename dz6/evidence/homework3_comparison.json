@@ -1,0 +1,58 @@
+{
+  "frequency_files": [
+    "mapreduce_cap30_run1.csv.gz"
+  ],
+  "salary_files": [
+    "salary_all_supported.csv"
+  ],
+  "frequency_mismatches": 0,
+  "top_rank_mismatches": 0,
+  "salary_legacy_mismatches": 0,
+  "frequency_by_k": [
+    {
+      "k": 1,
+      "stacks": 1661,
+      "occurrences": 36415
+    },
+    {
+      "k": 2,
+      "stacks": 25987,
+      "occurrences": 177876
+    },
+    {
+      "k": 3,
+      "stacks": 192009,
+      "occurrences": 697421
+    }
+  ],
+  "legacy_medians_checked_by_k": [
+    {
+      "k": 2,
+      "count": 310
+    },
+    {
+      "k": 3,
+      "count": 975
+    }
+  ],
+  "top_comparison": [
+    {
+      "k": 1,
+      "top": 10,
+      "top30_median_differences": 6,
+      "top_below_30_under_hw3_rule": 0
+    },
+    {
+      "k": 2,
+      "top": 10,
+      "top30_median_differences": 6,
+      "top_below_30_under_hw3_rule": 0
+    },
+    {
+      "k": 3,
+      "top": 10,
+      "top30_median_differences": 6,
+      "top_below_30_under_hw3_rule": 0
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+SELECT CAST(committed_at AS STRING) AS committed_at_utc, snapshot_id, parent_id, operation FROM lake.gold.skill_salary.snapshots ORDER BY committed_at
++-----------------------+-------------------+-------------------+---------+
+|committed_at_utc       |snapshot_id        |parent_id          |operation|
++-----------------------+-------------------+-------------------+---------+
+|2026-12-08 09:04:18.038|4420914504085032262|NULL               |append   |
+|2026-12-08 09:04:21.442|6644657186619462495|4420914504085032262|overwrite|
++-----------------------+-------------------+-------------------+---------+
+
+SELECT CAST(made_current_at AS STRING) AS made_current_at_utc, snapshot_id, parent_id, is_current_ancestor FROM lake.gold.skill_salary.history ORDER BY made_current_at
++-----------------------+-------------------+-------------------+-------------------+
+|made_current_at_utc    |snapshot_id        |parent_id          |is_current_ancestor|
++-----------------------+-------------------+-------------------+-------------------+
+|2026-12-08 09:04:18.038|4420914504085032262|NULL               |true               |
+|2026-12-08 09:04:21.442|6644657186619462495|4420914504085032262|true               |
++-----------------------+-------------------+-------------------+-------------------+
+
+SELECT name, type, snapshot_id FROM lake.gold.skill_salary.refs ORDER BY name
++----+------+-------------------+
+|name|type  |snapshot_id        |
++----+------+-------------------+
+|hw3 |TAG   |4420914504085032262|
+|main|BRANCH|6644657186619462495|
++----+------+-------------------+
+
+SELECT min_salary_n, count(*) AS stacks, count(median_net_rub) AS medians FROM (SELECT * FROM lake.gold.skill_salary VERSION AS OF 'hw3') GROUP BY min_salary_n
++------------+------+-------+
+|min_salary_n|stacks|medians|
++------------+------+-------+
+|30          |219657|1078   |
++------------+------+-------+
+
+SELECT min_salary_n, count(*) AS stacks, count(median_net_rub) AS medians FROM lake.gold.skill_salary GROUP BY min_salary_n
++------------+------+-------+
+|min_salary_n|stacks|medians|
++------------+------+-------+
+|10          |219657|3873   |
++------------+------+-------+
+
+SELECT 'hw3' AS version, vacancies, salary_n, median_net_rub
+                FROM (SELECT * FROM lake.gold.skill_salary VERSION AS OF 'hw3') WHERE k = 1 AND element_at(skills, 1) = 'centos'
+                UNION ALL SELECT 'main', vacancies, salary_n, median_net_rub
+                FROM lake.gold.skill_salary WHERE k = 1 AND element_at(skills, 1) = 'centos'
++-------+---------+--------+--------------+
+|version|vacancies|salary_n|median_net_rub|
++-------+---------+--------+--------------+
+|hw3    |88       |29      |NULL          |
+|main   |88       |29      |140000.000    |
++-------+---------+--------+--------------+
+
+Сравнение версий по размеру стека
++---+------+-----------+------------+-----+
+|k  |stacks|medians_hw3|medians_main|added|
++---+------+-----------+------------+-----+
+|1  |1661  |43         |106         |63   |
+|2  |25987 |267        |831         |564  |
+|3  |192009|768        |2936        |2168 |
++---+------+-----------+------------+-----+
+
+lake.bronze.vacancies_raw
+root
+ |-- source: string (nullable = true)
+ |-- vacancy_id: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- snapshot_date: string (nullable = true)
+ |-- published_at: string (nullable = true)
+ |-- area: string (nullable = true)
+ |-- employer_id: string (nullable = true)
+ |-- employer_inn: string (nullable = true)
+ |-- employer_ogrn: string (nullable = true)
+ |-- employer_name: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- role: string (nullable = true)
+ |-- sphere: string (nullable = true)
+ |-- salary_from: string (nullable = true)
+ |-- salary_to: string (nullable = true)
+ |-- currency: string (nullable = true)
+ |-- gross: string (nullable = true)
+ |-- experience: string (nullable = true)
+ |-- schedule: string (nullable = true)
+ |-- employment: string (nullable = true)
+ |-- key_skills: string (nullable = true)
+ |-- description: string (nullable = true)
+ |-- url: string (nullable = true)
+
+SHOW CREATE TABLE lake.silver.vacancies_devops
+CREATE TABLE lake.silver.vacancies_devops (
+  source STRING,
+  vacancy_id BIGINT,
+  status STRING,
+  snapshot_date DATE,
+  published_at DATE,
+  area STRING,
+  employer_id BIGINT,
+  employer_inn STRING,
+  employer_ogrn STRING,
+  employer_name STRING,
+  name STRING,
+  role STRING,
+  sphere STRING,
+  experience STRING,
+  schedule STRING,
+  employment STRING,
+  url STRING,
+  salary_from DECIMAL(18,2),
+  salary_to DECIMAL(18,2),
+  gross BOOLEAN,
+  currency STRING,
+  salary_supplied BOOLEAN,
+  skills ARRAY<STRING>,
+  fx_date DATE,
+  fx_rate DECIMAL(12,6),
+  salary_nominal DECIMAL(23,6),
+  salary_rub DECIMAL(26,6),
+  bad_snapshot BOOLEAN,
+  salary_quality STRING,
+  salary_net_rub DECIMAL(18,2),
+  salary_hw3 DECIMAL(18,2))
+USING iceberg
+PARTITIONED BY (months(published_at))
+TBLPROPERTIES (
+  'current-snapshot-id' = '2648226289537940341',
+  'format' = 'iceberg/parquet',
+  'format-version' = '2',
+  'write.format.default' = 'parquet',
+  'write.parquet.compression-codec' = 'zstd')
+
+SELECT * FROM lake.silver.vacancies_devops.partitions
++---------+------------+----------+
+|partition|record_count|file_count|
++---------+------------+----------+
+|{647}    |332         |1         |
+|{648}    |294         |1         |
+|{649}    |713         |1         |
+|{650}    |1037        |1         |
+|{651}    |300         |1         |
+|{652}    |383         |1         |
+|{653}    |291         |1         |
+|{654}    |683         |1         |
+|{655}    |1445        |1         |
+|{656}    |1025        |1         |
++---------+------------+----------+
+

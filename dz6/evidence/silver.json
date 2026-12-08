@@ -1,0 +1,140 @@
+{
+  "selected": 6503,
+  "distinct_ids": 6503,
+  "empty_skills": 2051,
+  "salary_supplied": 1539,
+  "max_skills": 30,
+  "snapshot_missing_or_invalid": 0,
+  "snapshot_in_future": 0,
+  "snapshot_before_publication": 700,
+  "bad_required": 0,
+  "bad_publication": 0,
+  "bad_snapshot": 700,
+  "bad_skills": 0,
+  "bad_bounds": 0,
+  "bad_fx_or_gross": 0,
+  "bad_net_range": 0,
+  "duplicate_valid_ids": 0,
+  "rows_written": 6503,
+  "salary_status": [
+    {
+      "salary_quality": "missing",
+      "count": 4964
+    },
+    {
+      "salary_quality": "ok",
+      "count": 1539
+    }
+  ],
+  "salary_modes": [
+    {
+      "currency": "BYN",
+      "gross": true,
+      "supplied": 1,
+      "net_valid": 1,
+      "hw3_valid": 0
+    },
+    {
+      "currency": "EUR",
+      "gross": false,
+      "supplied": 17,
+      "net_valid": 17,
+      "hw3_valid": 0
+    },
+    {
+      "currency": "EUR",
+      "gross": true,
+      "supplied": 5,
+      "net_valid": 5,
+      "hw3_valid": 0
+    },
+    {
+      "currency": "RUB",
+      "gross": false,
+      "supplied": 1108,
+      "net_valid": 1108,
+      "hw3_valid": 1108
+    },
+    {
+      "currency": "RUB",
+      "gross": true,
+      "supplied": 345,
+      "net_valid": 345,
+      "hw3_valid": 0
+    },
+    {
+      "currency": "USD",
+      "gross": false,
+      "supplied": 48,
+      "net_valid": 48,
+      "hw3_valid": 0
+    },
+    {
+      "currency": "USD",
+      "gross": true,
+      "supplied": 15,
+      "net_valid": 15,
+      "hw3_valid": 0
+    }
+  ],
+  "partitions": [
+    {
+      "month_number": 647,
+      "record_count": 332,
+      "file_count": 1
+    },
+    {
+      "month_number": 648,
+      "record_count": 294,
+      "file_count": 1
+    },
+    {
+      "month_number": 649,
+      "record_count": 713,
+      "file_count": 1
+    },
+    {
+      "month_number": 650,
+      "record_count": 1037,
+      "file_count": 1
+    },
+    {
+      "month_number": 651,
+      "record_count": 300,
+      "file_count": 1
+    },
+    {
+      "month_number": 652,
+      "record_count": 383,
+      "file_count": 1
+    },
+    {
+      "month_number": 653,
+      "record_count": 291,
+      "file_count": 1
+    },
+    {
+      "month_number": 654,
+      "record_count": 683,
+      "file_count": 1
+    },
+    {
+      "month_number": 655,
+      "record_count": 1445,
+      "file_count": 1
+    },
+    {
+      "month_number": 656,
+      "record_count": 1025,
+      "file_count": 1
+    }
+  ],
+  "date_range": {
+    "first": "2023-12-19",
+    "last": "2024-09-14"
+  },
+  "median_salary": {
+    "hw3": 200000.0,
+    "net": 200000.0
+  }
+}

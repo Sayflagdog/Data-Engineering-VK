@@ -1,0 +1,99 @@
+{
+  "archive": "DZ6_Iceberg_Silver_Gold.zip",
+  "bytes": 2814076,
+  "sha256": "27455ce4c3dfeb1d0bfec75ba99d29b89995e18d54821b5a5e2bb438fc5ba2f8",
+  "restore_root": "/tmp/itmo-dz6-makar-489608",
+  "files_verified": 46,
+  "tables": [
+    "silver.vacancies_devops",
+    "gold.skill_salary"
+  ],
+  "source_unavailable_during_restore": true,
+  "versions_and_counts_match": true,
+  "restored": {
+    "spark": "4.0.1",
+    "refs": [
+      {
+        "name": "hw3",
+        "type": "TAG",
+        "snapshot_id": 4420914504085032262
+      },
+      {
+        "name": "main",
+        "type": "BRANCH",
+        "snapshot_id": 6644657186619462495
+      }
+    ],
+    "snapshots": [
+      {
+        "committed_at_utc": "2026-12-08 09:04:18.038",
+        "snapshot_id": 4420914504085032262,
+        "parent_id": null,
+        "operation": "append"
+      },
+      {
+        "committed_at_utc": "2026-12-08 09:04:21.442",
+        "snapshot_id": 6644657186619462495,
+        "parent_id": 4420914504085032262,
+        "operation": "overwrite"
+      }
+    ],
+    "history": [
+      {
+        "made_current_at_utc": "2026-12-08 09:04:18.038",
+        "snapshot_id": 4420914504085032262,
+        "parent_id": null,
+        "is_current_ancestor": true
+      },
+      {
+        "made_current_at_utc": "2026-12-08 09:04:21.442",
+        "snapshot_id": 6644657186619462495,
+        "parent_id": 4420914504085032262,
+        "is_current_ancestor": true
+      }
+    ],
+    "by_size": [
+      {
+        "k": 1,
+        "stacks": 1661,
+        "medians_hw3": 43,
+        "medians_main": 106,
+        "added": 63
+      },
+      {
+        "k": 2,
+        "stacks": 25987,
+        "medians_hw3": 267,
+        "medians_main": 831,
+        "added": 564
+      },
+      {
+        "k": 3,
+        "stacks": 192009,
+        "medians_hw3": 768,
+        "medians_main": 2936,
+        "added": 2168
+      }
+    ],
+    "pyiceberg": {
+      "silver_rows": 6503,
+      "silver_partition_transform": "month",
+      "catalog_client": "PyIceberg",
+      "refs": {
+        "hw3": {
+          "snapshot_id": 4420914504085032262,
+          "rows": 219657,
+          "non_null_medians": 1078
+        },
+        "main": {
+          "snapshot_id": 6644657186619462495,
+          "rows": 219657,
+          "non_null_medians": 3873
+        }
+      }
+    },
+    "missing_or_changed_counts": 0,
+    "changed_old_medians": 0,
+    "threshold_violations": 0
+  }
+}
