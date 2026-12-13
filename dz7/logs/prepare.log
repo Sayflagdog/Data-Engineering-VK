@@ -1,0 +1,20 @@
+{"lake": "/tmp/itmo-dz6-makar-489608", "archive_files_verified": 46}
+{
+  "table": "lake.silver.vacancies_devops",
+  "silver_rows": 6503,
+  "silver_snapshot_id": 2648226289537940341,
+  "csv_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+  "joined_descriptions": 6503,
+  "rows_examined_to_cutoff": 158,
+  "duplicate_descriptions_skipped_to_cutoff": 8,
+  "selected": 150,
+  "first": {
+    "vacancy_id": 107278184,
+    "published_at": "2024-09-14"
+  },
+  "last": {
+    "vacancy_id": 107190033,
+    "published_at": "2024-09-12"
+  },
+  "batch_sha256": "cf44ef1ff021236f10dd9957149b62e2b40aa4889c938227f04e06e742e8068c"
+}

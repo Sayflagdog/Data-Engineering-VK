@@ -1,0 +1,63 @@
+
+[2026-12-13T16:31:50.709+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml ps
+NAME                 IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+dz7-devops-kafka-1   apache/kafka:4.1.1   "/__cacert_entrypoin…"   kafka     2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:19092->9092/tcp
+
+
+[2026-12-13T16:31:52.015+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --list
+
+
+
+[2026-12-13T16:31:53.210+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --topic vacancies --partitions 1 --replication-factor 1
+Created topic vacancies.
+
+
+[2026-12-13T16:31:54.424+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic vacancies
+Topic: vacancies	TopicId: dYBSHvu5T76jmJZsKnbtrQ	PartitionCount: 1	ReplicationFactor: 1	Configs: min.insync.replicas=1
+	Topic: vacancies	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+
+[2026-12-13T16:31:55.660+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --topic answers --partitions 1 --replication-factor 1
+Created topic answers.
+
+
+[2026-12-13T16:31:56.837+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe --topic answers
+Topic: answers	TopicId: JhExsrc-RAiDrHprSoT9jg	PartitionCount: 1	ReplicationFactor: 1	Configs: min.insync.replicas=1
+	Topic: answers	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+
+[2026-12-13T16:32:03.237+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group dz7-devops-decision
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+dz7-devops-decision vacancies       0          2               150             148             rdkafka-f93ac2b1-9971-4656-a29f-c19e91492981 /172.18.0.1     rdkafka
+
+
+[2026-12-13T16:32:04.289+00:00] $ docker stats --no-stream --format '{{.Name}}	{{.MemUsage}}	{{.CPUPerc}}' dz7-devops-kafka-1
+dz7-devops-kafka-1	349.7MiB / 1GiB	5.55%
+
+
+[2026-12-13T16:33:54.103+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group dz7-devops-decision
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+dz7-devops-decision vacancies       0          75              150             75              rdkafka-f93ac2b1-9971-4656-a29f-c19e91492981 /172.18.0.1     rdkafka
+
+
+[2026-12-13T16:34:54.007+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group dz7-devops-decision
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+dz7-devops-decision vacancies       0          75              150             75              -               -               -
+
+Consumer group 'dz7-devops-decision' has no active members.
+
+
+[2026-12-13T16:37:48.133+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group dz7-devops-decision
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+dz7-devops-decision vacancies       0          150             150             0               rdkafka-2645f34c-ec64-429a-9afb-efd4b7b378ca /172.18.0.1     rdkafka
+
+
+[2026-12-13T16:37:49.355+00:00] $ docker compose --file /Users/makar/Documents/ /2026-12-13/new-chat/work/repo/dz7/compose.yaml exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group dz7-devops-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+dz7-devops-sink answers         0          150             150             0               rdkafka-13a82f03-9b83-4112-bb01-09e96c27fecc /172.18.0.1     rdkafka
+

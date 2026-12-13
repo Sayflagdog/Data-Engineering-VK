@@ -1,0 +1,31 @@
+{
+  "table": "lake.silver.vacancy_answers",
+  "location": "file:///tmp/itmo-dz6-makar-489608/warehouse/silver/vacancy_answers",
+  "snapshot_id": 9217406084400969921,
+  "columns": [
+    "vacancy_id",
+    "grade",
+    "work_format",
+    "model",
+    "answered_at"
+  ],
+  "expected": 150,
+  "row_count": 150,
+  "distinct_ids": 150,
+  "duplicate_ids": [],
+  "missing_ids": [],
+  "extra_ids": [],
+  "grade_counts": {
+    "junior": 11,
+    "lead": 10,
+    "middle": 12,
+    "senior": 14,
+    "unknown": 103
+  },
+  "work_format_counts": {
+    "гибрид": 46,
+    "не указано": 42,
+    "офис": 17,
+    "удалённо": 45
+  }
+}
